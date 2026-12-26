@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00f5a0" />
+  <title>स्टडी विद हैकर — Study With Hacker</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #070b18;
+      --bg-2: #0d1329;
+      --surface: rgba(17, 25, 48, 0.86);
+      --surface-2: rgba(26, 36, 68, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+
+      --accent: #00f5a0;
+      --accent-2: #00d9f5;
+      --accent-3: #a855f7;
+      --accent-glow: rgba(0, 245, 160, 0.25);
+
+      --gold: #facc15;
+      --gold-2: #f59e0b;
+      --phy: #a855f7;
+      --phy-soft: rgba(168, 85, 247, 0.14);
+      --chem: #06b6d4;
+      --chem-soft: rgba(6, 182, 212, 0.14);
+      --math: #f97316;
+      --math-soft: rgba(249, 115, 22, 0.14);
+      --rev: #f59e0b;
+      --rev-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-skin="cyber-purple"] {
+      --accent: #c084fc;
+      --accent-2: #f472b6;
+      --accent-3: #38bdf8;
+      --accent-glow: rgba(192, 132, 252, 0.28);
+    }
+    body[data-skin="tron-cyan"] {
+      --accent: #22d3ee;
+      --accent-2: #3b82f6;
+      --accent-3: #00f5a0;
+      --accent-glow: rgba(34, 211, 238, 0.28);
+    }
+    body[data-skin="solar-gold"] {
+      --accent: #facc15;
+      --accent-2: #fb923c;
+      --accent-3: #f43f5e;
+      --accent-glow: rgba(250, 204, 21, 0.28);
+    }
+
+    body[data-mode="light"] {
+      --bg: #eef2ff;
+      --bg-2: #fdf2f8;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-2: rgba(241, 245, 249, 0.96);
+      --border: rgba(100, 116, 139, 0.2);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 28px rgba(30, 41, 59, 0.1);
+      --phy-soft: rgba(168, 85, 247, 0.1);
+      --chem-soft: rgba(6, 182, 212, 0.1);
+      --math-soft: rgba(249, 115, 22, 0.1);
+      --rev-soft: rgba(245, 158, 11, 0.12);
+      --green-soft: rgba(34, 197, 94, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, var(--accent-glow), transparent 34%),
+        radial-gradient(circle at 88% 14%, rgba(0, 217, 245, 0.16), transparent 32%),
+        radial-gradient(circle at 75% 86%, rgba(168, 85, 247, 0.16), transparent 36%),
+        radial-gradient(circle at 20% 90%, rgba(249, 115, 22, 0.1), transparent 30%),
+        linear-gradient(155deg, var(--bg) 0%, var(--bg-2) 100%);
+      padding-bottom: 92px;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 38px 38px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1200;
+    }
+
+    .coin-float {
+      position: fixed;
+      z-index: 1100;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #fde047;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      animation: floatUp 1.05s ease-out forwards;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .coin-float.neg {
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.55);
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      30% { transform: translate(-50%, -22px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 14px 20px;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      box-shadow: 0 0 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.15;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clock-pill {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+    }
+
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: #422006;
+      background: linear-gradient(135deg, #fef08a, #facc15, #f59e0b);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .coin-pill.bump { animation: coinBump 0.38s ease; }
+    @keyframes coinBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .rank-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: var(--text);
+    }
+
+    /* Buttons */
+    button, .btn-link {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover, .btn-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+    button:active { transform: translateY(0); }
+    button.btn-neon, .btn-link.btn-neon {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06211c;
+      border-color: transparent;
+      font-weight: 900;
+    }
+    button.btn-purple {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #fff;
+      border-color: transparent;
+    }
+    button.btn-gold {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #451a03;
+      border-color: transparent;
+      font-weight: 900;
+    }
+    button.btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fb7185;
+    }
+    body[data-mode="light"] button.btn-danger { color: #be123c; }
+    button.btn-icon { width: 38px; height: 38px; padding: 0; font-size: 1rem; }
+
+    /* Audio unlock banner */
+    .sound-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(0, 245, 160, 0.14), rgba(0, 217, 245, 0.12));
+      border: 1px solid rgba(0, 245, 160, 0.4);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .sound-banner.ready {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .nav-btn {
+      flex: 1 1 140px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #052019;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Pages */
+    .page { display: none; animation: fadeIn 0.22s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0; font-size: 1.16rem; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 0.84rem; font-weight: 600; }
+
+    /* Hero Mission Banner */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .mission-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(0, 245, 160, 0.14), rgba(0, 217, 245, 0.14), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(0, 245, 160, 0.36);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 245, 160, 0.18);
+      border: 1px solid rgba(0, 245, 160, 0.45);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .mission-hero h2 { margin: 0 0 6px; font-size: 1.48rem; font-weight: 900; }
+    .mission-hero p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .next-rem-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .next-rem-box strong { color: var(--accent); font-family: Consolas, monospace; }
+
+    .ring-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .ring-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-track { fill: none; stroke: rgba(148, 163, 184, 0.25); stroke-width: 10; }
+    .ring-val {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+    .ring-center { text-align: center; line-height: 1.15; }
+    .ring-pct { font-size: 1.45rem; font-weight: 900; }
+    .ring-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+
+    /* Focus Timer Card */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .timer-display {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 2.55rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 6px 0 8px;
+    }
+    .timer-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 10px; }
+    .timer-presets button { padding: 5px 10px; font-size: 0.76rem; border-radius: 999px; }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--accent);
+    }
+    .stat-box.phy { border-top-color: var(--phy); }
+    .stat-box.chem { border-top-color: var(--chem); }
+    .stat-box.math { border-top-color: var(--math); }
+    .stat-box.gold { border-top-color: var(--gold); }
+    .stat-title { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+    .stat-val { font-size: 1.28rem; font-weight: 900; margin: 2px 0 8px; }
+    .mini-bar { width: 100%; height: 8px; background: rgba(148, 163, 184, 0.22); border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.3s ease; background: var(--accent); }
+    .stat-box.phy .mini-fill { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+    .stat-box.chem .mini-fill { background: linear-gradient(90deg, #0891b2, #22d3ee); }
+    .stat-box.math .mini-fill { background: linear-gradient(90deg, #ea580c, #fb923c); }
+    .stat-box.gold .mini-fill { background: linear-gradient(90deg, #facc15, #f97316); }
+
+    /* Daily Slots Grid */
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 10px;
+    }
+    .slot {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .slot:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .slot.c-phy { background: var(--phy-soft); border-color: rgba(168, 85, 247, 0.35); }
+    .slot.c-chem { background: var(--chem-soft); border-color: rgba(6, 182, 212, 0.35); }
+    .slot.c-math { background: var(--math-soft); border-color: rgba(249, 115, 22, 0.35); }
+    .slot.c-pyq { background: rgba(236, 72, 153, 0.12); border-color: rgba(236, 72, 153, 0.35); }
+    .slot.c-rev { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); }
+    .slot.done { opacity: 0.68; }
+    .slot.done .slot-title, .slot.done .slot-desc { text-decoration: line-through; }
+    .slot-time {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    body[data-mode="light"] .slot-time { background: rgba(15, 23, 42, 0.08); color: #0f172a; }
+    .slot-title { font-weight: 800; font-size: 0.9rem; display: block; }
+    .slot-desc { font-size: 0.78rem; color: var(--muted); display: block; }
+    .coin-chip {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    body[data-mode="light"] .coin-chip { color: #854d0e; background: #fef9c3; }
+
+    /* Custom Neon Checkboxes */
+    input.neo-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    input.neo-check::after {
+      content: "✓";
+      color: #052019;
+      font-size: 0.85rem;
+      font-weight: 900;
+      transform: scale(0);
+      transition: transform 0.12s ease;
+    }
+    input.neo-check:checked::after { transform: scale(1); }
+    input.neo-check:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    input.neo-check.phy { border-color: var(--phy); }
+    input.neo-check.phy:checked { background: var(--phy); border-color: var(--phy); }
+    input.neo-check.phy:checked::after { color: #fff; }
+    input.neo-check.chem { border-color: var(--chem); }
+    input.neo-check.chem:checked { background: var(--chem); border-color: var(--chem); }
+    input.neo-check.chem:checked::after { color: #042f2e; }
+    input.neo-check.math { border-color: var(--math); }
+    input.neo-check.math:checked { background: var(--math); border-color: var(--math); }
+    input.neo-check.math:checked::after { color: #fff; }
+
+    /* Filters & Chapter Editor */
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .filter-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04201a;
+      border-color: transparent;
+      font-weight: 900;
+    }
+
+    .editor-panel {
+      display: none;
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--math-soft);
+      border: 1.5px solid rgba(249, 115, 22, 0.45);
+    }
+    .editor-panel.open { display: block; }
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+
+    /* 19-Day Table */
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 800px; font-size: 0.88rem; }
+    thead th {
+      padding: 13px 12px;
+      text-align: left;
+      font-weight: 900;
+      font-size: 0.86rem;
+      color: #fff;
+    }
+    thead th.th-day { background: linear-gradient(135deg, #1e293b, #334155); width: 158px; }
+    thead th.th-phy { background: linear-gradient(135deg, #6d28d9, #9333ea); }
+    thead th.th-chem { background: linear-gradient(135deg, #0e7490, #06b6d4); }
+    thead th.th-math { background: linear-gradient(135deg, #c2410c, #f97316); }
+
+    tbody td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--surface);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td.td-phy { background: var(--phy-soft); }
+    tbody td.td-chem { background: var(--chem-soft); }
+    tbody td.td-math { background: var(--math-soft); }
+    tbody tr.rev-row td { background: var(--rev-soft); }
+    tbody tr.rev-row td.td-day { border-left: 5px solid var(--rev); }
+    tbody tr.today-row td.td-day { box-shadow: inset 4px 0 0 var(--accent); }
+    tbody tr.day-done td { background: var(--green-soft) !important; }
+    tbody tr.day-done td.td-day { border-left: 5px solid var(--green); }
+    tbody tr.hidden-by-filter { display: none; }
+
+    .day-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .day-num { font-weight: 900; font-size: 0.94rem; }
+    .date-sub { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .mini-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+    }
+    body[data-mode="light"] .mini-tag { color: #92400e; background: #fde68a; }
+    .mini-tag.today-tag { background: rgba(0, 245, 160, 0.22); color: var(--accent); }
+    .day-toggle-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    tr.day-done .day-toggle-btn { background: var(--green); border-color: var(--green); color: #052019; }
+
+    label.task { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; padding: 3px; border-radius: 9px; }
+    label.task input:checked + span { text-decoration: line-through; opacity: 0.62; }
+    .badge {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      background: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+    }
+    body[data-mode="light"] .badge { background: #dcfce7; color: #166534; }
+
+    /* Reminders */
+    .ringtone-studio {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(0, 245, 160, 0.12), rgba(0, 217, 245, 0.14));
+      border: 1px solid rgba(0, 245, 160, 0.4);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .studio-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .rem-list { display: grid; gap: 10px; }
+    .rem-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .rem-item.off { opacity: 0.52; }
+    .rem-left { display: flex; align-items: center; gap: 12px; flex: 1 1 230px; }
+    .rem-time {
+      font-family: Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--accent);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    body[data-mode="light"] .rem-time { background: rgba(15, 23, 42, 0.08); color: #0f172a; }
+    .rem-title { font-weight: 800; font-size: 0.94rem; }
+    .rem-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Toggle Switch */
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); background: #052019; }
+
+    .add-rem-form {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: end;
+    }
+
+    /* Rewards & Coins Store */
+    .wallet-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .wallet-card {
+      padding: 18px;
+      border-radius: 18px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .wallet-card.main {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(249, 115, 22, 0.2));
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .wallet-big { font-size: 2rem; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    body[data-mode="light"] .wallet-big { color: #b45309; }
+
+    .store-grid, .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .store-item, .badge-card {
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .badge-card.locked { opacity: 0.45; filter: grayscale(0.7); }
+    .badge-card.unlocked {
+      border-color: rgba(250, 204, 21, 0.6);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(0, 245, 160, 0.08));
+    }
+    .item-icon { font-size: 1.7rem; }
+    .item-title { font-weight: 900; font-size: 0.96rem; }
+    .history-list { display: grid; gap: 7px; max-height: 260px; overflow-y: auto; }
+    .hist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 0.84rem;
+    }
+    .hist-amt.pos { color: var(--accent); font-weight: 900; }
+    .hist-amt.neg { color: #fb7185; font-weight: 900; }
+
+    /* Mobile MP3 Library */
+    .mp3-hub {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.16), rgba(168, 85, 247, 0.14));
+      border: 1.5px solid rgba(0, 245, 160, 0.55);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 245, 160, 0.12);
+    }
+    .mp3-hub.flash {
+      animation: hubFlash 0.9s ease 2;
+    }
+    @keyframes hubFlash {
+      0%, 100% { box-shadow: 0 12px 30px rgba(0, 245, 160, 0.12); }
+      50% { box-shadow: 0 0 36px rgba(0, 245, 160, 0.65); }
+    }
+    .mp3-pick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #00f5a0, #00d9f5);
+      color: #052019;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 245, 160, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .mp3-pick-btn:hover { transform: translateY(-1px); }
+    .mp3-pick-btn input { display: none; }
+    .mp3-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .mp3-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .mp3-item.active-any {
+      border-color: rgba(250, 204, 21, 0.55);
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.1), rgba(0, 245, 160, 0.08));
+    }
+    .mp3-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+    .mp3-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      background: rgba(249, 115, 22, 0.24);
+      color: #fed7aa;
+    }
+    .mp3-tag.study {
+      background: rgba(0, 217, 245, 0.22);
+      color: #67e8f9;
+    }
+    body[data-mode="light"] .mp3-tag { color: #9a3412; background: #ffedd5; }
+    body[data-mode="light"] .mp3-tag.study { color: #0e7490; background: #cffafe; }
+    .mp3-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mp3-actions button { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
+
+    /* Morning 5 AM Wake-Up Studio */
+    .wakeup-studio {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(250, 204, 21, 0.16), rgba(219, 39, 119, 0.14));
+      border: 1.5px solid rgba(251, 146, 60, 0.6);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(249, 115, 22, 0.16);
+    }
+    .morning-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f97316, #facc15);
+      color: #451a03;
+      margin-bottom: 6px;
+    }
+    .bhajan-upload-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px dashed rgba(250, 204, 21, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    body[data-mode="light"] .bhajan-upload-box { background: rgba(255, 255, 255, 0.65); }
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f97316, #facc15);
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .file-btn input { display: none; }
+    .challenge-box {
+      display: none;
+      margin: 0 auto 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+    }
+    .challenge-box.open { display: block; }
+    .challenge-q {
+      font-family: Consolas, monospace;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fde047;
+      margin: 4px 0 10px;
+    }
+    .challenge-box input {
+      width: 120px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid #facc15;
+      background: #0f172a;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-align: center;
+    }
+    .alarm-modal.morning {
+      background: linear-gradient(145deg, #431407, #7c2d12, #1e1b4b);
+      border-color: #facc15;
+      box-shadow: 0 0 60px rgba(249, 115, 22, 0.6), 0 0 120px rgba(250, 204, 21, 0.3);
+    }
+    .alarm-tag.morning-tag {
+      background: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+
+    /* Fullscreen Alarm Modal */
+    .alarm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 10, 24, 0.86);
+      backdrop-filter: blur(10px);
+    }
+    .alarm-overlay.open { display: flex; }
+    .alarm-modal {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      background: linear-gradient(145deg, #0f172a, #1e1b4b);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(0, 217, 245, 0.25);
+      animation: pulseBorder 1.1s ease-in-out infinite alternate;
+      color: #fff;
+    }
+    @keyframes pulseBorder {
+      from { transform: scale(1); box-shadow: 0 0 36px var(--accent-glow); }
+      to { transform: scale(1.02); box-shadow: 0 0 70px rgba(0, 245, 160, 0.55); }
+    }
+    .alarm-bell { font-size: 3.4rem; animation: shake 0.45s infinite alternate; display: inline-block; }
+    @keyframes shake {
+      from { transform: rotate(-14deg); }
+      to { transform: rotate(14deg); }
+    }
+    .alarm-tag {
+      display: inline-block;
+      margin: 8px 0 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: rgba(0, 245, 160, 0.18);
+      color: #00f5a0;
+      border: 1px solid rgba(0, 245, 160, 0.5);
+    }
+    .alarm-modal h2 { margin: 6px 0; font-size: 1.55rem; }
+    .alarm-modal p { margin: 0 0 18px; color: #cbd5e1; font-size: 0.96rem; }
+    .alarm-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    /* Mobile Bottom Dock */
+    .bottom-dock {
+      display: none;
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 50;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .dock-btn {
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.69rem;
+      font-weight: 800;
+    }
+    .dock-btn span.ico { font-size: 1.15rem; }
+    .dock-btn.active { background: rgba(0, 245, 160, 0.16); color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 1300;
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent);
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-tabs { display: none; }
+      .bottom-dock { display: grid; }
+      .add-rem-form { grid-template-columns: 1fr 1fr; }
+      .add-rem-form button { grid-column: 1 / -1; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding-bottom: 0; }
+      body::before, #confettiCanvas, .nav-tabs, .bottom-dock, .sound-banner, .topbar-right, .filters, .editor-panel, .day-toggle-btn, .toast, .alarm-overlay { display: none !important; }
+      .page { display: block !important; }
+      #page-home, #page-reminders, #page-rewards { display: none !important; }
+      #page-plan { display: block !important; }
+      .card, tbody td, thead th, tbody tr.day-done td, tbody tr.rev-row td {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      tbody tr.hidden-by-filter { display: table-row !important; }
+    }
+  </style>
+</head>
+<body data-skin="emerald" data-mode="dark">
+  <canvas id="confettiCanvas"></canvas>
+  <audio id="ringtoneAudio" preload="auto" src="./hacker-study-with-ankit.wav"></audio>
+  <audio id="wakeupAudio" preload="auto" src="./ankit-5am-wakeup.wav"></audio>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./icon.svg" alt="Study With Hacker Logo" />
+        <div>
+          <h1 class="brand-title">स्टडी विद हैकर</h1>
+          <div class="brand-sub">Hacker Study With Ankit • Class 12 MP Board</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="clock-pill" id="liveClock">--:--:--</span>
+        <span class="rank-pill" id="rankBadge">Lv.1 Newbie</span>
+        <button class="coin-pill" id="coinWalletBtn" onclick="switchTab('rewards')" title="कॉइन और रिवार्ड्स देखें">
+          🪙 <span id="coinBalanceTop">0</span>
+        </button>
+        <button class="btn-icon" id="modeToggleBtn" onclick="toggleMode()" title="डार्क / लाइट थीम बदलें">☀️</button>
+        <button class="btn-icon" onclick="window.print()" title="19-दिन का प्लान प्रिंट / PDF">🖨️</button>
+      </div>
+    </header>
+
+    <!-- Sound Unlock Banner -->
+    <div class="sound-banner" id="soundBanner">
+      <span id="soundBannerText">🔊 रिमाइंडर रिंगटोन (<strong>Hacker Study With Ankit</strong>) चालू करने के लिए एक बार क्लिक करें</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-neon" onclick="unlockAudio(true)">🔓 साउंड चालू करें</button>
+        <button class="btn-gold" onclick="openMobileMp3Hub()">📱 मोबाइल MP3 जोड़ें</button>
+        <button onclick="requestNotifPerm()">🔔 नोटिफिकेशन</button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-tabs" aria-label="मुख्य नेविगेशन">
+      <button class="nav-btn active" data-tab="home">🏠 होम डैशबोर्ड</button>
+      <button class="nav-btn" data-tab="plan">✅ 19-दिन मिशन</button>
+      <button class="nav-btn" data-tab="reminders">⏰ रिमाइंडर &amp; रिंगटोन</button>
+      <button class="nav-btn" data-tab="rewards">🪙 कॉइन &amp; रिवार्ड्स</button>
+    </nav>
+
+    <!-- PAGE 1: HOME DASHBOARD -->
+    <section class="page active" id="page-home">
+      <div class="hero-grid">
+        <div class="mission-hero">
+          <div style="flex:1 1 240px;">
+            <span class="hero-tag" id="todayMissionTag">🚀 मिशन: 27 Dec 2026 – 14 Jan 2027</span>
+            <h2 id="heroGreeting">स्वागत है, Ankit!</h2>
+            <p id="heroSub">आज के टारगेट पूरे करें, टिक मारें और <strong>Coins</strong> जीतें — हर 100% दिन पर बोनस!</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <div class="next-rem-box">⏰ अगला रिमाइंडर: <strong id="nextRemText">--:--</strong></div>
+              <button class="btn-neon" onclick="switchTab('plan')">✅ मिशन खोलें</button>
+            </div>
+          </div>
+          <div class="ring-wrap" aria-label="मिशन प्रोग्रेस">
+            <svg viewBox="0 0 118 118">
+              <circle class="ring-track" cx="59" cy="59" r="49"></circle>
+              <circle class="ring-val" id="heroRingCircle" cx="59" cy="59" r="49" stroke-dasharray="307.88" stroke-dashoffset="307.88"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="heroRingPct">0%</div>
+              <div class="ring-sub" id="heroRingSub">0 / 57</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-card">
+          <div class="muted" style="font-weight:800;">⚡ फोकस टाइमर (पूरा करने पर +20 🪙)</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-presets">
+            <button onclick="setTimerPreset(15)">15m</button>
+            <button onclick="setTimerPreset(25)">25m</button>
+            <button onclick="setTimerPreset(50)">50m</button>
+            <button onclick="setTimerPreset(90)">90m</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn-neon" id="timerStartBtn" onclick="toggleTimer()">▶ शुरू करें</button>
+            <button onclick="resetTimer()">↺ रीसेट</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box phy">
+          <div class="stat-title">🟣 Physics (PW)</div>
+          <div class="stat-val" id="statPhy">0 / 19 पूरे</div>
+          <div class="mini-bar"><div class="mini-fill" id="barPhy"></div></div>
+        </div>
+        <div class="stat-box chem">
+          <div class="stat-title">🔵 Chemistry (PW)</div>
+          <div class="stat-val" id="statChem">0 / 19 पूरे</div>
+          <div class="mini-bar"><div class="mini-fill" id="barChem"></div></div>
+        </div>
+        <div class="stat-box math">
+          <div class="stat-title">🟠 Maths (MP Board)</div>
+          <div class="stat-val" id="statMath">0 / 19 पूरे</div>
+          <div class="mini-bar"><div class="mini-fill" id="barMath"></div></div>
+        </div>
+        <div class="stat-box gold">
+          <div class="stat-title">🔥 पूरे दिन / कुल कॉइन XP</div>
+          <div class="stat-val" id="statDays">0 / 19 दिन</div>
+          <div class="mini-bar"><div class="mini-fill" id="barDays"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>📅 आज का डेली रूटीन (<span id="dailyDoneText">0 / 12</span>)</h2>
+            <div class="muted" id="todayDateText">--</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="coin-chip" style="padding:6px 11px;font-size:0.78rem;">हर टिक = +10 🪙</span>
+            <button onclick="resetDaily()">↺ आज के टिक हटाएँ</button>
+          </div>
+        </div>
+        <div class="daily-grid" id="dailyGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: 19-DAY CHECKLIST -->
+    <section class="page" id="page-plan">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>✅ 19 दिन का सिलेबस मिशन (27 Dec 2026 – 14 Jan 2027)</h2>
+            <div class="muted">सिलेबस टास्क: <strong>+25 🪙</strong> • रिवीजन टास्क: <strong>+40 🪙</strong> • पूरा दिन खत्म बोनस: <strong>+50 🪙</strong> • पूरा 19-दिन खत्म: <strong>+500 🪙</strong></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-purple" onclick="toggleChapterEditor()">✏️ Maths चैप्टर नाम</button>
+            <button class="btn-danger" onclick="resetPlanChecks()">↺ टिक रीसेट</button>
+          </div>
+        </div>
+
+        <div class="editor-panel" id="chapterEditor">
+          <div style="font-weight:900;font-size:0.95rem;">📐 Maths के 4 नए चैप्टर के असली नाम लिखें (टेबल में तुरंत बदल जाएँगे):</div>
+          <div class="editor-grid">
+            <div class="field"><label for="ch1Input">नया चैप्टर 1 (4 दिन — सबसे लंबा)</label><input id="ch1Input" type="text" placeholder="जैसे: समाकलन (Integrals)" /></div>
+            <div class="field"><label for="ch2Input">नया चैप्टर 2 (3 दिन)</label><input id="ch2Input" type="text" placeholder="जैसे: समाकलनों के अनुप्रयोग" /></div>
+            <div class="field"><label for="ch3Input">नया चैप्टर 3 (3 दिन)</label><input id="ch3Input" type="text" placeholder="जैसे: अवकल समीकरण" /></div>
+            <div class="field"><label for="ch4Input">नया चैप्टर 4 (3 दिन — सबसे छोटा)</label><input id="ch4Input" type="text" placeholder="जैसे: प्रायिकता" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-neon" onclick="saveChapterNames()">💾 सेव करें</button>
+            <button onclick="resetChapterNames()">डिफ़ॉल्ट नाम</button>
+            <button onclick="toggleChapterEditor()">बंद करें</button>
+          </div>
+        </div>
+
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-filter="all">सभी दिन (19)</button>
+          <button class="filter-btn" data-filter="syllabus">📚 सिलेबस (1–14)</button>
+          <button class="filter-btn" data-filter="revision">🏆 रिवीजन (15–19)</button>
+          <button class="filter-btn" data-filter="pending">⏳ बाकी दिन</button>
+          <button class="filter-btn" data-filter="done">🎉 पूरे दिन</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="th-day">📅 दिन / तारीख</th>
+                <th class="th-phy">🟣 Physics (11 लेक्चर)</th>
+                <th class="th-chem">🔵 Chemistry (14 लेक्चर)</th>
+                <th class="th-math">🟠 Maths (Ex 6.3 + 4 चैप्टर)</th>
+              </tr>
+            </thead>
+            <tbody id="planBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyMsg" style="display:none;text-align:center;padding:24px;color:var(--muted);font-weight:700;">इस फ़िल्टर में अभी कोई दिन नहीं है।</div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: REMINDERS & RINGTONE -->
+    <section class="page" id="page-reminders">
+      <!-- Dedicated Mobile MP3 Ringtone Library Hub -->
+      <div class="mp3-hub" id="mobileMp3Hub">
+        <span class="pill" style="display:inline-flex;background:rgba(0,245,160,0.18);border:1px solid rgba(0,245,160,0.5);color:var(--accent);padding:3px 11px;border-radius:999px;font-size:0.74rem;font-weight:900;margin-bottom:6px;">📱 मोबाइल MP3 रिंगटोन लाइब्रेरी</span>
+        <div class="card-head" style="margin-bottom:8px;">
+          <div style="flex:1 1 260px;">
+            <h2>🎶 अपने मोबाइल का भजन / MP3 रिंगटोन ऐप में जोड़ें</h2>
+            <div class="muted">अपने फ़ोन/PC से रामदेव बाबा जी का भजन या कोई भी <strong>MP3 / M4A / WAV</strong> फ़ाइल एक बार चुनें — ऑफ़लाइन सेव रहेगी और आप उसे <strong>5:00 AM</strong> या <strong>सभी स्टडी अलार्म</strong> पर लगा सकते हैं!</div>
+          </div>
+          <label class="mp3-pick-btn">
+            📂 मोबाइल से MP3 चुनें
+            <input type="file" id="mobileMp3Input" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" multiple onchange="handleMobileMp3Upload(this)" />
+          </label>
+        </div>
+        <div class="mp3-list" id="mp3LibraryList">
+          <div class="muted" style="padding:8px 2px;">अभी कोई मोबाइल MP3 नहीं जोड़ा गया है। ऊपर <strong>📂 मोबाइल से MP3 चुनें</strong> दबाएँ!</div>
+        </div>
+        <div class="muted" style="margin-top:10px;font-size:0.77rem;">
+          💡 यह MP3 सीधे आपके ब्राउज़र में (बिना इंटरनेट / बिना अपलोड) सुरक्षित सेव होता है। फ़ाइल 30 MB से छोटी रखें ताकि तेज़ी से सेव और प्ले हो।
+        </div>
+      </div>
+
+      <!-- Dedicated 5:00 AM Wake-Up Alarm Studio -->
+      <div class="wakeup-studio">
+        <span class="morning-pill">🌅 05:00 AM सुपर वेक-अप अलार्म</span>
+        <div class="card-head" style="margin-bottom:6px;">
+          <div>
+            <h2>🕉️ उठो अंकित! (5:00 AM योग + भजन अलार्म)</h2>
+            <div class="muted">तगड़ा सुबह का अलार्म — शंख, मंदिर घंटी, ढोलक-मंजीरा, हारमोनियम भजन धुन + <strong>Ankit</strong> नाम!</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-gold" onclick="previewWakeupRingtone()">▶ 5 AM रिंगटोन सुनें</button>
+            <button onclick="stopAllAudio()">⏹ रोकें</button>
+            <button class="btn-purple" onclick="testWakeupAlarmSoon()">⏱ 5 सेकंड में 5 AM टेस्ट</button>
+            <a class="btn-link btn-neon" href="./ankit-5am-wakeup.wav" download="ankit-5am-wakeup.wav">⬇ 5 AM WAV डाउनलोड</a>
+          </div>
+        </div>
+
+        <div class="studio-controls">
+          <div class="field">
+            <label for="wakeupMode">5:00 AM अलार्म रिंगटोन</label>
+            <select id="wakeupMode" onchange="saveWakeupSettings()">
+              <option value="wakeup5am">🕉️ अंकित + सुबह भजन WAV (Shankh + Ghanti + Dholak)</option>
+              <option value="custom_bhajan">🎵 मेरा अपना रामदेव बाबा / भजन MP3 (नीचे चुनें)</option>
+              <option value="wav">🎧 Hacker Study With Ankit WAV</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;flex-direction:column;justify-content:center;gap:6px;">
+            <label style="margin:0;">एंटी-स्लीप गणित चैलेंज (बंद करने से पहले सवाल)</label>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label class="switch">
+                <input id="wakeupChallengeToggle" type="checkbox" checked onchange="saveWakeupSettings()">
+                <span class="slider"></span>
+              </label>
+              <span class="muted" style="font-size:0.8rem;">5 AM पर <strong>+15 🪙 Early Bird</strong> बोनस!</span>
+            </div>
+          </div>
+          <div class="field" style="display:flex;flex-direction:column;justify-content:center;gap:6px;">
+            <label style="margin:0;">भजन से पहले "उठो अंकित!" बोलें</label>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label class="switch">
+                <input id="announceAnkitToggle" type="checkbox" checked onchange="saveWakeupSettings()">
+                <span class="slider"></span>
+              </label>
+              <span class="muted" style="font-size:0.8rem;">कस्टम MP3 बजने से पहले नाम लेगा</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bhajan-upload-box">
+          <div style="flex:1 1 260px;">
+            <div style="font-weight:800;font-size:0.88rem;">🎶 अपना असली रामदेव बाबा जी का भजन (MP3/WAV) लगाएँ:</div>
+            <div class="muted" id="customBhajanStatus" style="font-size:0.78rem;">अभी ओरिजिनल योग/भजन धुन + अंकित नाम सेट है। अगर आपके पास MP3 हो तो यहाँ से लगाएँ (ऑफ़लाइन सेव रहेगा)।</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label class="file-btn">📂 भजन MP3/WAV चुनें<input type="file" id="bhajanFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" onchange="handleBhajanUpload(this)"></label>
+            <button class="btn-danger" id="removeBhajanBtn" style="display:none;padding:6px 10px;" onclick="removeCustomBhajan()">🗑 हटाएँ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ringtone-studio">
+        <div class="card-head" style="margin-bottom:6px;">
+          <div>
+            <h2>🎵 "Hacker Study With Ankit" रिंगटोन स्टूडियो</h2>
+            <div class="muted">कस्टम साइबरपंक सिंथ + वॉइस रिंगटोन • अलार्म बजने पर यही बजेगी!</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-neon" onclick="previewRingtone()">▶ रिंगटोन सुनें</button>
+            <button onclick="stopAllAudio()">⏹ रोकें</button>
+            <button class="btn-purple" onclick="testAlarmSoon()">⏱ 5 सेकंड में टेस्ट अलार्म</button>
+            <a class="btn-link btn-gold" href="./hacker-study-with-ankit.wav" download="hacker-study-with-ankit.wav">⬇ WAV डाउनलोड</a>
+          </div>
+        </div>
+        <div class="studio-controls">
+          <div class="field">
+            <label for="ringtoneMode">रिंगटोन मोड चुनें</label>
+            <select id="ringtoneMode" onchange="saveAudioSettings()">
+              <option value="wav">🎧 Hacker Study With Ankit (WAV Studio Mix)</option>
+              <option value="custom_study">📱 मेरा जोड़ा हुआ मोबाइल MP3 (ऊपर चुनें)</option>
+              <option value="synth">🤖 Live Cyber Synth + Hindi/Eng Voice</option>
+              <option value="chime">🔔 Soft Study Bell Chime</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ringtoneVol">वॉल्यूम: <span id="volLabel">90%</span></label>
+            <input id="ringtoneVol" type="range" min="10" max="100" value="90" oninput="saveAudioSettings()" />
+          </div>
+          <div class="field" style="display:flex;flex-direction:column;justify-content:center;">
+            <label>नोटिफिकेशन स्टेटस</label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="muted" id="notifStatus">चेक हो रहा है...</span>
+              <button onclick="requestNotifPerm()" style="padding:5px 10px;font-size:0.78rem;">अनुमति दें</button>
+            </div>
+          </div>
+        </div>
+        <div class="muted" style="margin-top:10px;font-size:0.8rem;">
+          💡 <strong>जरूरी टिप:</strong> सही समय पर रिमाइंडर और रिंगटोन बजने के लिए इस ऐप की विंडो को खुला (या बैकग्राउंड में मिनिमाइज़) रखें। <strong>⬇ WAV डाउनलोड</strong> करके आप इसे अपने फ़ोन के अलार्म में भी लगा सकते हैं!
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>⏰ रोज़ के स्टडी रिमाइंडर</h2>
+            <div class="muted">जो स्विच ON है, उस समय रिंगटोन और स्क्रीन अलार्म अपने-आप बजेगा</div>
+          </div>
+          <button onclick="resetReminders()">↺ डिफ़ॉल्ट रिमाइंडर</button>
+        </div>
+
+        <div class="rem-list" id="remList"></div>
+
+        <form class="add-rem-form" onsubmit="addCustomReminder(event)">
+          <div class="field">
+            <label for="newRemTime">नया समय</label>
+            <input id="newRemTime" type="time" required />
+          </div>
+          <div class="field">
+            <label for="newRemLabel">रिमाइंडर का नाम</label>
+            <input id="newRemLabel" type="text" placeholder="जैसे: Physics Revision / पानी पिएँ" required />
+          </div>
+          <button type="submit" class="btn-neon">➕ रिमाइंडर जोड़ें</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 4: COINS & REWARDS -->
+    <section class="page" id="page-rewards">
+      <div class="wallet-hero">
+        <div class="wallet-card main">
+          <div class="muted" style="font-weight:800;">🪙 उपलब्ध कॉइन (बैलेंस)</div>
+          <div class="wallet-big" id="walletAvail">0</div>
+          <div class="muted">स्टोर में खर्च करने के लिए तैयार</div>
+        </div>
+        <div class="wallet-card">
+          <div class="muted" style="font-weight:800;">⚡ लाइफटाइम XP (कुल कमाई)</div>
+          <div class="wallet-big" id="walletLifetime" style="color:var(--accent);">0</div>
+          <div class="muted" id="walletLevelText">Lv.1 Newbie Hacker</div>
+        </div>
+        <div class="wallet-card">
+          <div class="muted" style="font-weight:800;">🛍️ खर्च किए गए कॉइन</div>
+          <div class="wallet-big" id="walletSpent" style="color:#c084fc;">0</div>
+          <div class="muted" id="walletBonusText">पूरे 19 दिन पर +500 🪙 मेगा बोनस</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🎨 हैकर थीम स्किन &amp; रिवार्ड स्टोर</h2>
+          <div class="muted">मेहनत से कमाए कॉइन से नई थीम और खुद के लिए ब्रेक पास अनलॉक करें!</div>
+        </div>
+        <div class="store-grid" id="storeGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🏅 अचीवमेंट बैज</h2>
+          <div class="muted" id="badgeCountText">0 / 6 अनलॉक</div>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📜 कॉइन हिस्ट्री (हाल के लेन-देन)</h2>
+          <span class="muted">आख़िरी 20 एंट्री</span>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="bottom-dock" aria-label="मोबाइल नेविगेशन">
+    <button class="dock-btn active" data-tab="home"><span class="ico">🏠</span>होम</button>
+    <button class="dock-btn" data-tab="plan"><span class="ico">✅</span>मिशन</button>
+    <button class="dock-btn" data-tab="reminders"><span class="ico">⏰</span>अलार्म</button>
+    <button class="dock-btn" data-tab="rewards"><span class="ico">🪙</span>कॉइन</button>
+  </nav>
+
+  <!-- Alarm Fullscreen Overlay -->
+  <div class="alarm-overlay" id="alarmOverlay">
+    <div class="alarm-modal" id="alarmModalBox">
+      <div class="alarm-bell" id="alarmBell">🔔</div><br />
+      <span class="alarm-tag" id="alarmTag">HACKER STUDY WITH ANKIT</span>
+      <h2 id="alarmTitle">पढ़ाई का समय हो गया!</h2>
+      <p id="alarmSub">07:00 • Physics PW लेक्चर शुरू करें</p>
+
+      <div class="challenge-box" id="alarmChallengeBox">
+        <div style="font-size:0.82rem;font-weight:800;color:#fed7aa;">🧠 उठ गए? अलार्म बंद करने के लिए यह आसान सवाल हल करें (+15 🪙):</div>
+        <div class="challenge-q" id="challengeQuestion">14 + 27 = ?</div>
+        <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">
+          <input type="number" id="challengeAnswer" placeholder="जवाब" />
+          <button class="btn-gold" onclick="submitWakeupChallenge()">✅ अनलॉक + बंद करें</button>
+        </div>
+        <div id="challengeErr" style="color:#fda4af;font-size:0.78rem;font-weight:700;margin-top:6px;"></div>
+      </div>
+
+      <div class="alarm-actions" id="alarmActions">
+        <button class="btn-neon" id="alarmStartBtn" onclick="dismissAlarm(true)">✅ पढ़ाई शुरू (+5 🪙)</button>
+        <button class="btn-gold" onclick="snoozeAlarm()">😴 5 मिनट स्नूज़</button>
+        <button class="btn-danger" id="alarmStopBtn" onclick="dismissAlarm(false)">⏹ बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ========= CONSTANTS & KEYS ========= */
+    const STATE_KEY = "swh_app_state_v1";
+    const LEGACY_CHECKS_KEY = "mpboard_12_19day_checks_v2";
+    const LEGACY_CHAPTERS_KEY = "mpboard_12_19day_chapters_v2";
+
+    const DEFAULT_CHAPTERS = {
+      ch1: "नया चैप्टर 1",
+      ch2: "नया चैप्टर 2",
+      ch3: "नया चैप्टर 3",
+      ch4: "नया चैप्टर 4"
+    };
+
+    const DAILY_SLOTS = [
+      { id: "s0", cls: "c-rev", time: "5:00 – 6:30 AM", title: "🌅 5:00 AM जागरण + योग व भजन", desc: "उठो अंकित! प्राणायाम, योग, भजन और सुबह का रिवीजन वार्मअप" },
+      { id: "s1", cls: "", time: "6:30 – 7:00 AM", title: "☀️ सुबह की शुरुआत", desc: "फ्रेश होना, पानी, हल्का नाश्ता/चाय" },
+      { id: "s2", cls: "c-phy", time: "7:00 – 9:30 AM", title: "🟣 Physics (2.5 घंटे)", desc: "1 PW लेक्चर + नोट्स + Derivations लिखकर याद करें" },
+      { id: "s3", cls: "", time: "9:30 – 10:00 AM", title: "☕ ब्रेक", desc: "नाश्ता व थोड़ा आराम (फोन से दूर रहें)" },
+      { id: "s4", cls: "c-math", time: "10:00 – 1:00 PM", title: "🟠 Maths (3 घंटे)", desc: "कॉन्सेप्ट + उदाहरण + NCERT Exercise के सवाल" },
+      { id: "s5", cls: "", time: "1:00 – 2:30 PM", title: "🍱 लंच व आराम", desc: "खाना + 30–40 मिनट का पावर नैप" },
+      { id: "s6", cls: "c-chem", time: "2:30 – 5:00 PM", title: "🔵 Chemistry (2.5 घंटे)", desc: "1 PW लेक्चर + नोट्स + Reactions / IUPAC प्रैक्टिस" },
+      { id: "s7", cls: "", time: "5:00 – 5:45 PM", title: "🚶 शाम का ब्रेक", desc: "बाहर टहलना, चाय/नाश्ता, दिमाग फ्रेश करें" },
+      { id: "s8", cls: "c-pyq", time: "5:45 – 7:15 PM", title: "🩷 प्रैक्टिस व PYQs (1.5 घंटे)", desc: "MP Board PYQs + Maths बचे सवाल (Day 1: Ex 6.3)" },
+      { id: "s9", cls: "", time: "7:15 – 8:30 PM", title: "🍽️ डिनर व फ्री टाइम", desc: "खाना और परिवार के साथ आराम" },
+      { id: "s10", cls: "c-rev", time: "8:30 – 9:30 PM", title: "🟢 रिवीजन + हिंदी/इंग्लिश", desc: "30 मिनट रिवीजन | 30 मिनट हिंदी/इंग्लिश" },
+      { id: "s11", cls: "", time: "10:00 PM", title: "🌙 नींद (8–8.5 घंटे)", desc: "कल के लिए कॉपी तैयार करें और आराम से सो जाएँ" }
+    ];
+
+    const DEFAULT_REMINDERS = [
+      { id: "r0", time: "05:00", label: "🌅 उठो अंकित! 5:00 AM — योग, भजन व सुबह की पढ़ाई", enabled: true, custom: false, ringtone: "wakeup5am" },
+      { id: "r1", time: "06:30", label: "सुबह की शुरुआत — फ्रेश होकर उठें!", enabled: true, custom: false },
+      { id: "r2", time: "07:00", label: "Physics (PW लेक्चर + Derivations)", enabled: true, custom: false },
+      { id: "r3", time: "09:30", label: "ब्रेक — नाश्ता व आराम", enabled: true, custom: false },
+      { id: "r4", time: "10:00", label: "Maths (कॉन्सेप्ट + NCERT सवाल)", enabled: true, custom: false },
+      { id: "r5", time: "13:00", label: "लंच + 30 मिनट पावर नैप", enabled: true, custom: false },
+      { id: "r6", time: "14:30", label: "Chemistry (PW लेक्चर + Reactions)", enabled: true, custom: false },
+      { id: "r7", time: "17:00", label: "शाम का ब्रेक — थोड़ा टहल लें", enabled: true, custom: false },
+      { id: "r8", time: "17:45", label: "प्रैक्टिस व MP Board PYQs", enabled: true, custom: false },
+      { id: "r9", time: "20:30", label: "रिवीजन + हिंदी/इंग्लिश", enabled: true, custom: false },
+      { id: "r10", time: "22:00", label: "नींद का समय — Good Night Ankit!", enabled: true, custom: false }
+    ];
+
+    const STORE_ITEMS = [
+      { id: "skin_emerald", type: "skin", skin: "emerald", icon: "🟢", title: "Matrix Emerald थीम", desc: "क्लासिक ग्रीन-सियान हैकर स्किन", cost: 0 },
+      { id: "skin_purple", type: "skin", skin: "cyber-purple", icon: "🟣", title: "Cyberpunk Purple थीम", desc: "नियॉन पर्पल और पिंक ग्लो स्किन", cost: 150 },
+      { id: "skin_cyan", type: "skin", skin: "tron-cyan", icon: "🔵", title: "Tron Cyan थीम", desc: "इलेक्ट्रिक ब्लू-सियान फ्यूचर स्किन", cost: 250 },
+      { id: "skin_gold", type: "skin", skin: "solar-gold", icon: "👑", title: "Solar Gold Pro थीम", desc: "टॉपर गोल्ड-ऑरेंज प्रीमियम स्किन", cost: 400 },
+      { id: "pass_break", type: "coupon", icon: "☕", title: "15 मिनट एक्स्ट्रा ब्रेक पास", desc: "अपनी पढ़ाई से छोटा रिवॉर्ड ब्रेक", cost: 80 },
+      { id: "pass_video", type: "coupon", icon: "🎬", title: "1 मस्ती वीडियो / रील्स पास", desc: "बिना गिल्ट 15–20 मिनट मनोरंजन", cost: 200 },
+      { id: "pass_game", type: "coupon", icon: "🎮", title: "30 मिनट गेमिंग पास", desc: "आज का टारगेट पूरा होने पर", cost: 300 },
+      { id: "pass_snack", type: "coupon", icon: "🍕", title: "फ़ेवरेट स्नैक ट्रीट कूपन", desc: "ख़ुद को टेस्टी ट्रीट दें!", cost: 500 }
+    ];
+
+    const BADGES = [
+      { id: "b1", icon: "⚡", title: "पहला हैक", desc: "पहला टास्क टिक करें", test: (st, m) => m.tasksDone >= 1 },
+      { id: "b2", icon: "🔥", title: "फुल डे क्लियर", desc: "कोई 1 पूरा दिन (3/3) खत्म", test: (st, m) => m.daysDone >= 1 },
+      { id: "b3", icon: "🪙", title: "100 कॉइन क्लब", desc: "100+ कुल कॉइन XP कमाएँ", test: (st, m) => st.lifetimeCoins >= 100 },
+      { id: "b4", icon: "🚀", title: "5 दिन योद्धा", desc: "5 पूरे दिन कंप्लीट करें", test: (st, m) => m.daysDone >= 5 },
+      { id: "b5", icon: "🧠", title: "आधा सिलेबस हैक", desc: "29+ टास्क पूरे करें", test: (st, m) => m.tasksDone >= 29 },
+      { id: "b6", icon: "👑", title: "MP Board King", desc: "सारे 57 टास्क 100% पूरे!", test: (st, m) => m.tasksDone === 57 }
+    ];
+
+    function getLocalDateStr(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    /* ========= STATE ========= */
+    function defaultState() {
+      return {
+        checks: {},
+        dailyByDate: {},
+        chapters: { ...DEFAULT_CHAPTERS },
+        reminders: DEFAULT_REMINDERS.map(r => ({ ...r })),
+        coins: 0,
+        lifetimeCoins: 0,
+        spentCoins: 0,
+        dayBonusAwarded: {},
+        megaBonusAwarded: false,
+        unlockedSkins: ["skin_emerald"],
+        activeSkin: "emerald",
+        couponsOwned: {},
+        history: [],
+        mode: "dark",
+        ringtoneMode: "wav",
+        wakeupMode: "wakeup5am",
+        wakeupChallenge: true,
+        announceAnkit: true,
+        customBhajanName: "",
+        wakeupCustomId: "",
+        studyCustomId: "",
+        volume: 0.9,
+        lastFiredMap: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          const base = defaultState();
+          const merged = {
+            ...base,
+            ...raw,
+            chapters: { ...DEFAULT_CHAPTERS, ...(raw.chapters || {}) },
+            reminders: Array.isArray(raw.reminders) && raw.reminders.length ? raw.reminders : base.reminders,
+            unlockedSkins: Array.isArray(raw.unlockedSkins) ? raw.unlockedSkins : ["skin_emerald"],
+            history: Array.isArray(raw.history) ? raw.history : []
+          };
+          /* Auto-add 5:00 AM wake-up alarm to existing saved states */
+          if (!merged.reminders.some(r => r.id === "r0" || r.time === "05:00")) {
+            merged.reminders.unshift({ ...DEFAULT_REMINDERS[0] });
+          }
+          return merged;
+        }
+      } catch {}
+
+      /* One-time import from previous timetable file if present */
+      const fresh = defaultState();
+      try {
+        const legCh = JSON.parse(localStorage.getItem(LEGACY_CHAPTERS_KEY) || "null");
+        if (legCh && typeof legCh === "object") fresh.chapters = { ...DEFAULT_CHAPTERS, ...legCh };
+        const legChecks = JSON.parse(localStorage.getItem(LEGACY_CHECKS_KEY) || "null");
+        if (legChecks && typeof legChecks === "object") {
+          let imported = 0;
+          Object.keys(legChecks).forEach(k => {
+            if (legChecks[k]) {
+              fresh.checks[k] = true;
+              imported++;
+            }
+          });
+          if (imported > 0) {
+            const bonus = imported * 25;
+            fresh.coins = bonus;
+            fresh.lifetimeCoins = bonus;
+            fresh.history.unshift({
+              text: `पुराने टाइम टेबल से ${imported} टिक इम्पोर्ट`,
+              amt: bonus,
+              time: new Date().toLocaleString("hi-IN")
+            });
+          }
+        }
+      } catch {}
+      saveStateObj(fresh);
+      return fresh;
+    }
+
+    function saveStateObj(obj) {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(obj)); } catch {}
+    }
+
+    let state = loadState();
+    function saveState() { saveStateObj(state); }
+
+    /* ========= PLAN DATA (Day 1 = 27 Dec 2026 -> Day 19 = 14 Jan 2027) ========= */
+    function getPlan() {
+      const c1 = state.chapters.ch1 || DEFAULT_CHAPTERS.ch1;
+      const c2 = state.chapters.ch2 || DEFAULT_CHAPTERS.ch2;
+      const c3 = state.chapters.ch3 || DEFAULT_CHAPTERS.ch3;
+      const c4 = state.chapters.ch4 || DEFAULT_CHAPTERS.ch4;
+      return [
+        { day: "Day 1", iso: "2026-12-27", date: "27 Dec, रवि", phy: "किरण प्रकाशिकी — L1", chem: "एल्डिहाइड, कीटोन व कार्बोक्सिलिक — L1", math: "Ex 6.3 पूरा + Ch 6 रिवीजन (3h + शाम 1.5h स्लॉट)", mbadge: "Ch 6 पूरा" },
+        { day: "Day 2", iso: "2026-12-28", date: "28 Dec, सोम", phy: "किरण प्रकाशिकी — L2", chem: "एल्डिहाइड, कीटोन व कार्बोक्सिलिक — L2", math: `${c1} (Day 1/4 — सबसे लंबा)` },
+        { day: "Day 3", iso: "2026-12-29", date: "29 Dec, मंगल", phy: "किरण प्रकाशिकी — L3", chem: "एल्डिहाइड, कीटोन व कार्बोक्सिलिक — L3", math: `${c1} (Day 2/4)` },
+        { day: "Day 4", iso: "2026-12-30", date: "30 Dec, बुध", phy: "किरण प्रकाशिकी — L4", chem: "एल्डिहाइड, कीटोन व कार्बोक्सिलिक — L4", math: `${c1} (Day 3/4)` },
+        { day: "Day 5", iso: "2026-12-31", date: "31 Dec, गुरु", phy: "किरण प्रकाशिकी — L5", chem: "एल्डिहाइड, कीटोन व कार्बोक्सिलिक — L5", cbadge: "पूरा", math: `${c1} (Day 4/4)`, mbadge: "पूरा" },
+        { day: "Day 6", iso: "2027-01-01", date: "1 Jan, शुक्र", phy: "किरण प्रकाशिकी — L6", chem: "एमाइन — L1", math: `${c2} (Day 1/3)` },
+        { day: "Day 7", iso: "2027-01-02", date: "2 Jan, शनि", phy: "किरण प्रकाशिकी — L7", pbadge: "पूरा", chem: "एमाइन — L2", math: `${c2} (Day 2/3)` },
+        { day: "Day 8", iso: "2027-01-03", date: "3 Jan, रवि", phy: "तरंग प्रकाशिकी — L1", pbadge: "पूरा", chem: "एमाइन — L3", cbadge: "पूरा", math: `${c2} (Day 3/3)`, mbadge: "पूरा" },
+        { day: "Day 9", iso: "2027-01-04", date: "4 Jan, सोम", phy: "विकिरण व पदार्थ की दोहरी प्रकृति — L1", pbadge: "पूरा", chem: "उपसहसंयोजन यौगिक — L1", math: `${c3} (Day 1/3)` },
+        { day: "Day 10", iso: "2027-01-05", date: "5 Jan, मंगल", phy: "परमाणु — L1", pbadge: "पूरा", chem: "उपसहसंयोजन यौगिक — L2", math: `${c3} (Day 2/3)` },
+        { day: "Day 11", iso: "2027-01-06", date: "6 Jan, बुध", phy: "अर्धचालक इलेक्ट्रॉनिकी — L1", pbadge: "पूरा", chem: "उपसहसंयोजन यौगिक — L3", math: `${c3} (Day 3/3)`, mbadge: "पूरा" },
+        { day: "Day 12", iso: "2027-01-07", date: "7 Jan, गुरु", phy: "किरण प्रकाशिकी Derivations + PYQs", chem: "उपसहसंयोजन यौगिक — L4", math: `${c4} (Day 1/3 — सबसे छोटा)` },
+        { day: "Day 13", iso: "2027-01-08", date: "8 Jan, शुक्र", phy: "तरंग + दोहरी प्रकृति PYQs (या नाभिक)", chem: "उपसहसंयोजन यौगिक — L5", math: `${c4} (Day 2/3)` },
+        { day: "Day 14", iso: "2027-01-09", date: "9 Jan, शनि", phy: "परमाणु + अर्धचालक Imp Qs + (Buffer) Numericals", chem: "उपसहसंयोजन यौगिक — L6", cbadge: "पूरा", math: `${c4} (Day 3/3)`, mbadge: "पूरा" },
+        { day: "Day 15", iso: "2027-01-10", date: "10 Jan, रवि", rev: true, phy: "Ch 1–4 रिवीजन + PYQs", chem: "Organic Conversions, Named Reactions व IUPAC PYQs (या जैव अणु)", math: `Ch 6 + ${c1} Imp Qs` },
+        { day: "Day 16", iso: "2027-01-11", date: "11 Jan, सोम", rev: true, phy: "Ch 5–8 रिवीजन + PYQs", chem: "Physical/Inorganic रिवीजन + PYQs", math: `${c2} व ${c3} Imp Qs` },
+        { day: "Day 17", iso: "2027-01-12", date: "12 Jan, मंगल", rev: true, phy: "1 पूरा MP Board Model Paper", chem: "1 पूरा MP Board Model Paper", math: `${c4} + पुराने चैप्टर Imp Qs` },
+        { day: "Day 18", iso: "2027-01-13", date: "13 Jan, बुध", rev: true, phy: "Formula + Derivation Sheet रिवीजन", chem: "Short Notes, अपवाद व IUPAC रिवीजन", math: "1 पूरा Model Paper + Formula Sheet" },
+        { day: "Day 19", iso: "2027-01-14", date: "14 Jan, गुरु", rev: true, phy: "Final Mock Test + गलती सुधार", chem: "Final Mock Test + गलती सुधार", math: "Final Mock Test + गलती सुधार" }
+      ];
+    }
+
+    /* ========= AUDIO ENGINE & MOBILE MP3 LIBRARY (IndexedDB v2) ========= */
+    let audioCtx = null;
+    let audioUnlocked = false;
+    let synthLoopTimer = null;
+    let isAlarmRinging = false;
+    let customTracks = [];
+    const trackUrlMap = {};
+    let customBhajanAudio = new Audio();
+    const ringtoneAudio = document.getElementById("ringtoneAudio");
+    const wakeupAudio = document.getElementById("wakeupAudio");
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes < 1024) return "0 KB";
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open("swh_audio_db", 2);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("tracks")) {
+            db.createObjectStore("tracks", { keyPath: "id" });
+          }
+          if (!db.objectStoreNames.contains("files")) {
+            db.createObjectStore("files");
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveTrackRecord(rec) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("tracks", "readwrite");
+        tx.objectStore("tracks").put(rec);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getAllTracksFromDB() {
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction("tracks", "readonly");
+          const req = tx.objectStore("tracks").getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    async function deleteTrackFromDB(id) {
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction("tracks", "readwrite");
+          tx.objectStore("tracks").delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    /* One-time migrate old v1 single custom_bhajan if user saved one */
+    async function migrateLegacyBhajanIfNeeded() {
+      try {
+        const db = await openAudioDB();
+        if (!db.objectStoreNames.contains("files")) return;
+        const legacy = await new Promise((resolve) => {
+          const tx = db.transaction("files", "readonly");
+          const req = tx.objectStore("files").get("custom_bhajan");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+        if (legacy && legacy.blob) {
+          const buf = await legacy.blob.arrayBuffer();
+          const id = "trk_legacy_bhajan";
+          await saveTrackRecord({
+            id,
+            name: legacy.name || "Custom Bhajan.mp3",
+            mime: legacy.blob.type || "audio/mpeg",
+            buffer: buf,
+            size: buf.byteLength,
+            addedAt: Date.now()
+          });
+          await new Promise((resolve) => {
+            const tx = db.transaction("files", "readwrite");
+            tx.objectStore("files").delete("custom_bhajan");
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+          if (!state.wakeupCustomId) state.wakeupCustomId = id;
+          state.customBhajanName = legacy.name || "Custom Bhajan.mp3";
+          saveState();
+        }
+      } catch {}
+    }
+
+    function ensureTrackUrl(track) {
+      if (!track) return "";
+      if (trackUrlMap[track.id]) return trackUrlMap[track.id];
+      const blob = new Blob([track.buffer], { type: track.mime || "audio/mpeg" });
+      const url = URL.createObjectURL(blob);
+      trackUrlMap[track.id] = url;
+      return url;
+    }
+
+    async function initCustomBhajan() {
+      await migrateLegacyBhajanIfNeeded();
+      customTracks = await getAllTracksFromDB();
+      customTracks.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+      customTracks.forEach(t => ensureTrackUrl(t));
+
+      if (state.wakeupCustomId && !customTracks.some(t => t.id === state.wakeupCustomId)) {
+        state.wakeupCustomId = customTracks[0] ? customTracks[0].id : "";
+      }
+      if (!state.wakeupCustomId && customTracks[0]) {
+        state.wakeupCustomId = customTracks[0].id;
+      }
+      if (state.studyCustomId && !customTracks.some(t => t.id === state.studyCustomId)) {
+        state.studyCustomId = "";
+      }
+      const wTrack = customTracks.find(t => t.id === state.wakeupCustomId);
+      state.customBhajanName = wTrack ? wTrack.name : "";
+      saveState();
+      updateCustomBhajanUI();
+    }
+
+    function getTrackById(id) {
+      return customTracks.find(t => t.id === id) || null;
+    }
+
+    function updateCustomBhajanUI() {
+      const wTrack = getTrackById(state.wakeupCustomId) || customTracks[0] || null;
+      const sTrack = getTrackById(state.studyCustomId) || customTracks[0] || null;
+
+      /* Update dropdown option labels dynamically */
+      const wOpt = document.querySelector('#wakeupMode option[value="custom_bhajan"]');
+      if (wOpt) {
+        wOpt.textContent = wTrack
+          ? `🎵 मोबाइल MP3: ${wTrack.name.slice(0, 28)}`
+          : "🎵 मेरा मोबाइल MP3 / भजन (ऊपर जोड़ें)";
+      }
+      const sOpt = document.querySelector('#ringtoneMode option[value="custom_study"]');
+      if (sOpt) {
+        sOpt.textContent = sTrack
+          ? `📱 मोबाइल MP3: ${sTrack.name.slice(0, 28)}`
+          : "📱 मेरा जोड़ा हुआ मोबाइल MP3 (ऊपर चुनें)";
+      }
+
+      /* 5 AM box status */
+      const status = document.getElementById("customBhajanStatus");
+      const rmBtn = document.getElementById("removeBhajanBtn");
+      if (status && rmBtn) {
+        if (wTrack) {
+          status.innerHTML = `✅ 5 AM पर सेव MP3: <strong>${escapeHtml(wTrack.name)}</strong> (${formatBytes(wTrack.size)})`;
+          rmBtn.style.display = "inline-flex";
+        } else {
+          status.textContent = "अभी ओरिजिनल योग/भजन धुन + अंकित नाम सेट है। मोबाइल से अपना भजन MP3 चुनें — ऑफ़लाइन सेव रहेगा!";
+          rmBtn.style.display = "none";
+        }
+      }
+
+      /* Full Mobile MP3 Library list */
+      const listEl = document.getElementById("mp3LibraryList");
+      if (!listEl) return;
+      if (!customTracks.length) {
+        listEl.innerHTML = `<div class="muted" style="padding:8px 2px;">अभी कोई मोबाइल MP3 नहीं जोड़ा गया है। ऊपर <strong>📂 मोबाइल से MP3 चुनें</strong> दबाकर रामदेव बाबा जी का भजन या कोई भी रिंगटोन जोड़ें!</div>`;
+        return;
+      }
+      listEl.innerHTML = customTracks.map(t => {
+        const isW = state.wakeupCustomId === t.id && state.wakeupMode === "custom_bhajan";
+        const isS = state.studyCustomId === t.id && state.ringtoneMode === "custom_study";
+        return `
+          <div class="mp3-item ${(isW || isS) ? "active-any" : ""}">
+            <div style="flex:1 1 210px;">
+              <div class="mp3-name">
+                🎵 ${escapeHtml(t.name)}
+                ${isW ? '<span class="mp3-tag">🌅 5 AM अलार्म</span>' : ""}
+                ${isS ? '<span class="mp3-tag study">⏰ स्टडी अलार्म</span>' : ""}
+              </div>
+              <div class="muted" style="font-size:0.74rem;">${formatBytes(t.size)} • ऑफ़लाइन सेव ✅</div>
+            </div>
+            <div class="mp3-actions">
+              <button onclick="previewTrack('${t.id}')">▶ सुनें</button>
+              <button class="btn-gold" onclick="assignTrackTo5AM('${t.id}')">🌅 5 AM पर लगाएँ</button>
+              <button class="btn-neon" onclick="assignTrackToStudy('${t.id}')">⏰ स्टडी पर लगाएँ</button>
+              <button class="btn-danger" onclick="deleteTrack('${t.id}')" title="हटाएँ">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function addAudioFiles(fileList, autoAssign5AM = false) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      let added = 0;
+      for (const file of files) {
+        if (file.size > 30 * 1024 * 1024) {
+          showToast(`⚠️ "${file.name}" 30 MB से बड़ी है — छोटी MP3 चुनें`);
+          continue;
+        }
+        try {
+          const buffer = await file.arrayBuffer();
+          const id = "trk_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
+          const rec = {
+            id,
+            name: file.name,
+            mime: file.type || "audio/mpeg",
+            buffer,
+            size: buffer.byteLength,
+            addedAt: Date.now()
+          };
+          await saveTrackRecord(rec);
+          customTracks.unshift(rec);
+          ensureTrackUrl(rec);
+          added++;
+          if (autoAssign5AM || !state.wakeupCustomId) {
+            state.wakeupCustomId = id;
+            state.customBhajanName = rec.name;
+            state.wakeupMode = "custom_bhajan";
+          }
+        } catch {
+          showToast(`⚠️ "${file.name}" सेव नहीं हो सकी`);
+        }
+      }
+      if (added > 0) {
+        saveState();
+        const wm = document.getElementById("wakeupMode");
+        if (wm) wm.value = state.wakeupMode;
+        updateCustomBhajanUI();
+        showToast(`🎉 ${added} मोबाइल MP3 रिंगटोन ऐप में जुड़ गई!`);
+      }
+    }
+
+    async function handleMobileMp3Upload(input) {
+      await addAudioFiles(input.files, true);
+      input.value = "";
+    }
+
+    async function handleBhajanUpload(input) {
+      await addAudioFiles(input.files, true);
+      input.value = "";
+    }
+
+    function previewTrack(id) {
+      const trk = getTrackById(id);
+      if (!trk) return;
+      stopAllAudio();
+      unlockAudio(false);
+      customBhajanAudio.src = ensureTrackUrl(trk);
+      customBhajanAudio.volume = Math.max(0, Math.min(1, state.volume));
+      customBhajanAudio.loop = false;
+      customBhajanAudio.currentTime = 0;
+      customBhajanAudio.play().catch(() => showToast("⚠️ यह ऑडियो फ़ॉर्मैट इस ब्राउज़र में नहीं चला — MP3 चुनें"));
+      showToast(`▶ बज रहा है: ${trk.name}`);
+    }
+
+    function assignTrackTo5AM(id) {
+      const trk = getTrackById(id);
+      if (!trk) return;
+      state.wakeupCustomId = id;
+      state.customBhajanName = trk.name;
+      state.wakeupMode = "custom_bhajan";
+      saveState();
+      document.getElementById("wakeupMode").value = "custom_bhajan";
+      updateCustomBhajanUI();
+      showToast(`🌅 5:00 AM अलार्म पर "${trk.name}" लग गया!`);
+    }
+
+    function assignTrackToStudy(id) {
+      const trk = getTrackById(id);
+      if (!trk) return;
+      state.studyCustomId = id;
+      state.ringtoneMode = "custom_study";
+      saveState();
+      document.getElementById("ringtoneMode").value = "custom_study";
+      updateCustomBhajanUI();
+      showToast(`⏰ सभी स्टडी अलार्म पर "${trk.name}" लग गया!`);
+    }
+
+    async function deleteTrack(id) {
+      stopAllAudio();
+      await deleteTrackFromDB(id);
+      if (trackUrlMap[id]) { URL.revokeObjectURL(trackUrlMap[id]); delete trackUrlMap[id]; }
+      customTracks = customTracks.filter(t => t.id !== id);
+      if (state.wakeupCustomId === id) {
+        state.wakeupCustomId = customTracks[0] ? customTracks[0].id : "";
+        state.customBhajanName = customTracks[0] ? customTracks[0].name : "";
+        if (!state.wakeupCustomId && state.wakeupMode === "custom_bhajan") state.wakeupMode = "wakeup5am";
+      }
+      if (state.studyCustomId === id) {
+        state.studyCustomId = "";
+        if (state.ringtoneMode === "custom_study") state.ringtoneMode = "wav";
+      }
+      saveState();
+      document.getElementById("wakeupMode").value = state.wakeupMode;
+      document.getElementById("ringtoneMode").value = state.ringtoneMode;
+      updateCustomBhajanUI();
+      showToast("🗑 रिंगटोन हटा दी गई");
+    }
+
+    async function removeCustomBhajan() {
+      if (state.wakeupCustomId) {
+        await deleteTrack(state.wakeupCustomId);
+      } else {
+        state.wakeupMode = "wakeup5am";
+        saveState();
+        document.getElementById("wakeupMode").value = "wakeup5am";
+        updateCustomBhajanUI();
+      }
+    }
+
+    function openMobileMp3Hub() {
+      switchTab("reminders");
+      const hub = document.getElementById("mobileMp3Hub");
+      if (hub) {
+        hub.scrollIntoView({ behavior: "smooth", block: "start" });
+        hub.classList.remove("flash");
+        void hub.offsetWidth;
+        hub.classList.add("flash");
+      }
+    }
+
+    function saveWakeupSettings() {
+      state.wakeupMode = document.getElementById("wakeupMode").value;
+      state.wakeupChallenge = document.getElementById("wakeupChallengeToggle").checked;
+      state.announceAnkit = document.getElementById("announceAnkitToggle").checked;
+      if (state.wakeupMode === "custom_bhajan" && !getTrackById(state.wakeupCustomId) && customTracks[0]) {
+        state.wakeupCustomId = customTracks[0].id;
+      }
+      saveState();
+      updateCustomBhajanUI();
+    }
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function unlockAudio(playPing = false) {
+      ensureAudioCtx();
+      audioUnlocked = true;
+      const b = document.getElementById("soundBanner");
+      b.classList.add("ready");
+      document.getElementById("soundBannerText").innerHTML = "✅ साउंड और <strong>Hacker Study With Ankit</strong> रिंगटोन चालू है!";
+      if (playPing) {
+        playCoinSound();
+        showToast("🔊 साउंड चालू हो गया! अलार्म रिंगटोन तैयार है");
+      }
+    }
+
+    function playCoinSound() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const vol = Math.max(0.1, state.volume * 0.25);
+      const notes = [987.77, 1318.51];
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, now + i * 0.08);
+        gain.gain.setValueAtTime(vol, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.3);
+      });
+    }
+
+    function playFanfareSound() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const vol = Math.max(0.12, state.volume * 0.24);
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now + i * 0.09);
+        gain.gain.setValueAtTime(vol, now + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.48);
+      });
+    }
+
+    function playLiveSynthRingtone(withVoice = true) {
+      const ctx = ensureAudioCtx();
+      if (ctx) {
+        const now = ctx.currentTime;
+        const vol = Math.max(0.15, state.volume * 0.28);
+        const seq = [
+          { t: 0.00, f: 220, d: 0.14 }, { t: 0.12, f: 261.63, d: 0.14 },
+          { t: 0.24, f: 329.63, d: 0.14 }, { t: 0.36, f: 440, d: 0.18 },
+          { t: 0.56, f: 523.25, d: 0.18 }, { t: 0.76, f: 659.25, d: 0.26 },
+          { t: 1.50, f: 440, d: 0.22 }, { t: 1.75, f: 659.25, d: 0.22 },
+          { t: 2.00, f: 783.99, d: 0.22 }, { t: 2.25, f: 880, d: 0.34 }
+        ];
+        seq.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(vol * 0.45, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.04);
+        });
+      }
+      if (withVoice && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance("Hacker! Study with Ankit! Time to study and earn coins!");
+          u.rate = 0.96;
+          u.pitch = 0.9;
+          u.volume = state.volume;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+    }
+
+    function playSoftChime() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const vol = Math.max(0.15, state.volume * 0.28);
+      [523.25, 659.25, 783.99].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now + i * 0.22);
+        gain.gain.setValueAtTime(vol, now + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.22);
+        osc.stop(now + i * 0.22 + 0.95);
+      });
+    }
+
+    function stopAllAudio() {
+      isAlarmRinging = false;
+      if (synthLoopTimer) { clearInterval(synthLoopTimer); synthLoopTimer = null; }
+      [ringtoneAudio, wakeupAudio, customBhajanAudio].forEach(a => {
+        try { a.pause(); a.currentTime = 0; } catch {}
+      });
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function playWakeupRingtone(loop = false) {
+      stopAllAudio();
+      unlockAudio(false);
+      const mode = state.wakeupMode || "wakeup5am";
+      const vol = Math.max(0, Math.min(1, state.volume));
+
+      const wTrack = getTrackById(state.wakeupCustomId) || customTracks[0] || null;
+      if (mode === "custom_bhajan" && wTrack) {
+        const startBhajan = () => {
+          customBhajanAudio.src = ensureTrackUrl(wTrack);
+          customBhajanAudio.volume = vol;
+          customBhajanAudio.loop = loop;
+          customBhajanAudio.currentTime = 0;
+          customBhajanAudio.play().catch(() => playDefaultWakeupWav(loop, vol));
+        };
+        if (state.announceAnkit && "speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance("Good morning Ankit! Wake up Ankit! Five A M!");
+            u.rate = 0.96;
+            u.volume = vol;
+            let started = false;
+            const go = () => { if (!started) { started = true; startBhajan(); } };
+            u.onend = go;
+            setTimeout(go, 3600);
+            window.speechSynthesis.speak(u);
+            return;
+          } catch {}
+        }
+        startBhajan();
+      } else if (mode === "wav") {
+        ringtoneAudio.volume = vol;
+        ringtoneAudio.loop = loop;
+        ringtoneAudio.currentTime = 0;
+        ringtoneAudio.play().catch(() => playDefaultWakeupWav(loop, vol));
+      } else {
+        playDefaultWakeupWav(loop, vol);
+      }
+    }
+
+    function playDefaultWakeupWav(loop, vol) {
+      wakeupAudio.volume = vol;
+      wakeupAudio.loop = loop;
+      wakeupAudio.currentTime = 0;
+      const p = wakeupAudio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          playLiveSynthRingtone(true);
+          if (loop) synthLoopTimer = setInterval(() => playLiveSynthRingtone(true), 7000);
+        });
+      }
+    }
+
+    function previewWakeupRingtone() {
+      showToast("🌅 बज रही है: 5:00 AM उठो अंकित (योग + भजन) रिंगटोन");
+      playWakeupRingtone(false);
+    }
+
+    function playSelectedRingtone(loop = false) {
+      stopAllAudio();
+      unlockAudio(false);
+      const mode = state.ringtoneMode || "wav";
+      const vol = Math.max(0, Math.min(1, state.volume));
+      ringtoneAudio.volume = vol;
+      ringtoneAudio.loop = loop;
+
+      if (mode === "custom_study") {
+        const sTrack = getTrackById(state.studyCustomId) || customTracks[0] || null;
+        if (sTrack) {
+          customBhajanAudio.src = ensureTrackUrl(sTrack);
+          customBhajanAudio.volume = vol;
+          customBhajanAudio.loop = loop;
+          customBhajanAudio.currentTime = 0;
+          customBhajanAudio.play().catch(() => {
+            playLiveSynthRingtone(true);
+            if (loop) synthLoopTimer = setInterval(() => playLiveSynthRingtone(true), 7000);
+          });
+          return;
+        }
+      }
+
+      if (mode === "wav" || mode === "custom_study") {
+        ringtoneAudio.currentTime = 0;
+        const p = ringtoneAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            /* Graceful fallback if WAV file blocked or moved */
+            playLiveSynthRingtone(true);
+            if (loop) {
+              synthLoopTimer = setInterval(() => playLiveSynthRingtone(true), 7000);
+            }
+          });
+        }
+      } else if (mode === "synth") {
+        playLiveSynthRingtone(true);
+        if (loop) {
+          synthLoopTimer = setInterval(() => playLiveSynthRingtone(true), 7200);
+        }
+      } else {
+        playSoftChime();
+        if (loop) {
+          synthLoopTimer = setInterval(() => playSoftChime(), 3600);
+        }
+      }
+    }
+
+    function previewRingtone() {
+      showToast("🎵 बजा रहे हैं: Hacker Study With Ankit");
+      playSelectedRingtone(false);
+    }
+
+    function saveAudioSettings() {
+      state.ringtoneMode = document.getElementById("ringtoneMode").value;
+      if (state.ringtoneMode === "custom_study" && !getTrackById(state.studyCustomId) && customTracks[0]) {
+        state.studyCustomId = customTracks[0].id;
+      }
+      const pct = Number(document.getElementById("ringtoneVol").value);
+      state.volume = pct / 100;
+      document.getElementById("volLabel").textContent = `${pct}%`;
+      saveState();
+      updateCustomBhajanUI();
+    }
+
+    /* ========= NOTIFICATIONS ========= */
+    function updateNotifStatus() {
+      const el = document.getElementById("notifStatus");
+      if (!("Notification" in window)) el.textContent = "ब्राउज़र सपोर्ट नहीं";
+      else if (Notification.permission === "granted") el.textContent = "✅ चालू";
+      else if (Notification.permission === "denied") el.textContent = "❌ ब्लॉक है";
+      else el.textContent = "अनुमति बाकी";
+    }
+
+    function requestNotifPerm() {
+      if (!("Notification" in window)) {
+        showToast("इस ब्राउज़र में सिस्टम नोटिफिकेशन सपोर्ट नहीं है");
+        return;
+      }
+      Notification.requestPermission().then(() => {
+        updateNotifStatus();
+        if (Notification.permission === "granted") showToast("🔔 नोटिफिकेशन चालू हो गए!");
+      }).catch(() => {});
+    }
+
+    /* ========= COINS & RANK ========= */
+    function getRank(xp) {
+      if (xp >= 2000) return "Lv.6 Legend Hacker 👑";
+      if (xp >= 1200) return "Lv.5 Cyber Master 🔥";
+      if (xp >= 700) return "Lv.4 Pro Hacker ⚡";
+      if (xp >= 350) return "Lv.3 Code Ninja 🥷";
+      if (xp >= 120) return "Lv.2 Script Pro 💻";
+      return "Lv.1 Newbie Hacker 🌱";
+    }
+
+    function addCoinHistory(text, amt) {
+      state.history.unshift({
+        text,
+        amt,
+        time: new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })
+      });
+      if (state.history.length > 20) state.history.length = 20;
+    }
+
+    function spawnCoinFloat(x, y, amt) {
+      const el = document.createElement("div");
+      el.className = "coin-float" + (amt < 0 ? " neg" : "");
+      el.textContent = (amt > 0 ? `+${amt}` : `${amt}`) + " 🪙";
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function adjustCoins(amt, reason, evtEl) {
+      if (amt === 0) return;
+      if (amt > 0) {
+        state.coins += amt;
+        state.lifetimeCoins += amt;
+      } else {
+        state.coins = Math.max(0, state.coins + amt);
+        state.lifetimeCoins = Math.max(0, state.lifetimeCoins + amt);
+      }
+      addCoinHistory(reason, amt);
+
+      const pill = document.getElementById("coinWalletBtn");
+      pill.classList.remove("bump");
+      void pill.offsetWidth;
+      pill.classList.add("bump");
+
+      if (evtEl) {
+        const r = evtEl.getBoundingClientRect();
+        spawnCoinFloat(r.left + r.width / 2, r.top, amt);
+      }
+      saveState();
+      renderWalletAndTop();
+    }
+
+    /* ========= UI HELPERS ========= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === `page-${tab}`));
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "rewards") renderRewardsPage();
+      if (tab === "reminders") renderReminders();
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function toggleMode() {
+      state.mode = state.mode === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      document.body.dataset.mode = state.mode;
+      document.body.dataset.skin = state.activeSkin || "emerald";
+      document.getElementById("modeToggleBtn").textContent = state.mode === "dark" ? "☀️" : "🌙";
+    }
+
+    /* ========= RENDER: DAILY ROUTINE ========= */
+    function getTodayDaily() {
+      const key = getLocalDateStr();
+      if (!state.dailyByDate[key]) state.dailyByDate[key] = {};
+      return state.dailyByDate[key];
+    }
+
+    function renderDaily() {
+      const todayMap = getTodayDaily();
+      const grid = document.getElementById("dailyGrid");
+      grid.innerHTML = DAILY_SLOTS.map(s => {
+        const checked = !!todayMap[s.id];
+        return `
+          <label class="slot ${s.cls} ${checked ? "done" : ""}">
+            <input type="checkbox" class="neo-check" data-daily="${s.id}" ${checked ? "checked" : ""}>
+            <span>
+              <span class="slot-time">${s.time}</span><span class="coin-chip">+10 🪙</span>
+              <span class="slot-title">${s.title}</span>
+              <span class="slot-desc">${s.desc}</span>
+            </span>
+          </label>
+        `;
+      }).join("");
+      updateDailyCount();
+      try {
+        document.getElementById("todayDateText").textContent = new Date().toLocaleDateString("hi-IN", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+      } catch {}
+    }
+
+    function updateDailyCount() {
+      const todayMap = getTodayDaily();
+      const done = DAILY_SLOTS.filter(s => todayMap[s.id]).length;
+      document.getElementById("dailyDoneText").textContent = `${done} / ${DAILY_SLOTS.length}`;
+    }
+
+    document.getElementById("dailyGrid").addEventListener("change", (e) => {
+      if (!e.target.matches("input[data-daily]")) return;
+      const id = e.target.dataset.daily;
+      const todayMap = getTodayDaily();
+      const was = !!todayMap[id];
+      const now = e.target.checked;
+      if (was === now) return;
+      todayMap[id] = now;
+      e.target.closest(".slot").classList.toggle("done", now);
+      updateDailyCount();
+      if (now) {
+        playCoinSound();
+        adjustCoins(10, "डेली रूटीन स्लॉट पूरा", e.target);
+      } else {
+        adjustCoins(-10, "डेली रूटीन अनटिक", e.target);
+      }
+    });
+
+    function resetDaily() {
+      const key = getLocalDateStr();
+      state.dailyByDate[key] = {};
+      saveState();
+      renderDaily();
+      showToast("आज के डेली टिक साफ़ हो गए");
+    }
+
+    /* ========= RENDER: 19-DAY PLAN ========= */
+    let currentFilter = "all";
+    const planBody = document.getElementById("planBody");
+
+    function taskCell(id, text, cls, badge, coinVal) {
+      const checked = !!state.checks[id];
+      const b = badge ? `<span class="badge">${escapeHtml(badge)}</span>` : "";
+      return `<label class="task"><input type="checkbox" class="neo-check ${cls}" data-id="${id}" data-coin="${coinVal}" ${checked ? "checked" : ""}><span>${escapeHtml(text)}${b}<span class="coin-chip">+${coinVal}</span></span></label>`;
+    }
+
+    function renderPlan() {
+      const plan = getPlan();
+      const todayIso = getLocalDateStr();
+      planBody.innerHTML = plan.map((row, idx) => {
+        const coinVal = row.rev ? 40 : 25;
+        const isToday = row.iso === todayIso;
+        return `
+          <tr data-row="${idx}" data-rev="${row.rev ? "1" : "0"}" class="${row.rev ? "rev-row" : ""} ${isToday ? "today-row" : ""}">
+            <td class="td-day">
+              <div class="day-top">
+                <span class="day-num">${escapeHtml(row.day)}</span>
+                <button type="button" class="day-toggle-btn" data-day-toggle="${idx}" title="पूरा दिन एक साथ टिक करें">✓</button>
+              </div>
+              <span class="date-sub">${escapeHtml(row.date)}</span>
+              ${isToday ? '<span class="mini-tag today-tag">🔥 आज</span>' : ""}
+              ${row.rev ? '<span class="mini-tag">🏆 Revision</span>' : ""}
+            </td>
+            <td class="td-phy">${taskCell(`d${idx}_p`, row.phy, "phy", row.pbadge, coinVal)}</td>
+            <td class="td-chem">${taskCell(`d${idx}_c`, row.chem, "chem", row.cbadge, coinVal)}</td>
+            <td class="td-math">${taskCell(`d${idx}_m`, row.math, "math", row.mbadge, coinVal)}</td>
+          </tr>
+        `;
+      }).join("");
+      updateMetrics();
+      applyFilter();
+    }
+
+    function getMetrics() {
+      let pDone = 0, cDone = 0, mDone = 0, daysDone = 0;
+      for (let i = 0; i < 19; i++) {
+        const p = !!state.checks[`d${i}_p`];
+        const c = !!state.checks[`d${i}_c`];
+        const m = !!state.checks[`d${i}_m`];
+        if (p) pDone++;
+        if (c) cDone++;
+        if (m) mDone++;
+        if (p && c && m) daysDone++;
+      }
+      return { pDone, cDone, mDone, daysDone, tasksDone: pDone + cDone + mDone, total: 57 };
+    }
+
+    function updateMetrics() {
+      const m = getMetrics();
+      const pct = Math.round((m.tasksDone / m.total) * 100);
+      const circ = 307.88;
+      document.getElementById("heroRingCircle").style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+      document.getElementById("heroRingPct").textContent = `${pct}%`;
+      document.getElementById("heroRingSub").textContent = `${m.tasksDone} / ${m.total}`;
+
+      document.getElementById("statPhy").textContent = `${m.pDone} / 19 पूरे`;
+      document.getElementById("barPhy").style.width = `${Math.round((m.pDone / 19) * 100)}%`;
+
+      document.getElementById("statChem").textContent = `${m.cDone} / 19 पूरे`;
+      document.getElementById("barChem").style.width = `${Math.round((m.cDone / 19) * 100)}%`;
+
+      document.getElementById("statMath").textContent = `${m.mDone} / 19 पूरे`;
+      document.getElementById("barMath").style.width = `${Math.round((m.mDone / 19) * 100)}%`;
+
+      document.getElementById("statDays").textContent = `${m.daysDone} / 19 दिन`;
+      document.getElementById("barDays").style.width = `${Math.round((m.daysDone / 19) * 100)}%`;
+
+      document.querySelectorAll("#planBody tr").forEach((tr) => {
+        const idx = tr.dataset.row;
+        const all = !!state.checks[`d${idx}_p`] && !!state.checks[`d${idx}_c`] && !!state.checks[`d${idx}_m`];
+        tr.classList.toggle("day-done", all);
+      });
+
+      renderWalletAndTop();
+    }
+
+    function renderWalletAndTop() {
+      document.getElementById("coinBalanceTop").textContent = state.coins;
+      document.getElementById("rankBadge").textContent = getRank(state.lifetimeCoins);
+      document.getElementById("walletAvail").textContent = state.coins;
+      document.getElementById("walletLifetime").textContent = state.lifetimeCoins;
+      document.getElementById("walletSpent").textContent = state.spentCoins;
+      document.getElementById("walletLevelText").textContent = getRank(state.lifetimeCoins);
+    }
+
+    function checkDayAndMegaBonus(idx, anchorEl) {
+      const all = !!state.checks[`d${idx}_p`] && !!state.checks[`d${idx}_c`] && !!state.checks[`d${idx}_m`];
+      if (all && !state.dayBonusAwarded[idx]) {
+        state.dayBonusAwarded[idx] = true;
+        adjustCoins(50, `Day ${Number(idx) + 1} पूरा बोनस 🎉`, anchorEl);
+        playFanfareSound();
+        launchConfetti(55);
+        showToast(`🔥 Day ${Number(idx) + 1} पूरा! +50 बोनस कॉइन मिले!`);
+      } else if (!all && state.dayBonusAwarded[idx]) {
+        state.dayBonusAwarded[idx] = false;
+        adjustCoins(-50, `Day ${Number(idx) + 1} बोनस वापस`, anchorEl);
+      }
+
+      const m = getMetrics();
+      if (m.tasksDone === 57 && !state.megaBonusAwarded) {
+        state.megaBonusAwarded = true;
+        adjustCoins(500, "👑 पूरे 19 दिन का मेगा बोनस!", anchorEl);
+        playFanfareSound();
+        launchConfetti(150);
+        showToast("👑 कमाल कर दिया Ankit! +500 मेगा कॉइन मिले!");
+      }
+    }
+
+    planBody.addEventListener("change", (e) => {
+      if (!e.target.matches('input[type="checkbox"][data-id]')) return;
+      const id = e.target.dataset.id;
+      const coinVal = Number(e.target.dataset.coin || 25);
+      const checked = e.target.checked;
+      state.checks[id] = checked;
+      if (checked) {
+        playCoinSound();
+        adjustCoins(coinVal, "सिलेबस टास्क पूरा", e.target);
+      } else {
+        adjustCoins(-coinVal, "टास्क अनटिक", e.target);
+      }
+      const idx = e.target.closest("tr").dataset.row;
+      checkDayAndMegaBonus(idx, e.target);
+      saveState();
+      updateMetrics();
+      applyFilter();
+    });
+
+    planBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-day-toggle]");
+      if (!btn) return;
+      const idx = btn.dataset.dayToggle;
+      const tr = planBody.querySelector(`tr[data-row="${idx}"]`);
+      const boxes = Array.from(tr.querySelectorAll('input[type="checkbox"]'));
+      const target = !boxes.every(b => b.checked);
+      let delta = 0;
+      boxes.forEach(b => {
+        if (b.checked !== target) {
+          b.checked = target;
+          state.checks[b.dataset.id] = target;
+          delta += target ? Number(b.dataset.coin || 25) : -Number(b.dataset.coin || 25);
+        }
+      });
+      if (delta !== 0) {
+        if (delta > 0) playCoinSound();
+        adjustCoins(delta, `Day ${Number(idx) + 1} (${target ? "पूरा टिक" : "अनटिक"})`, btn);
+      }
+      checkDayAndMegaBonus(idx, btn);
+      saveState();
+      updateMetrics();
+      applyFilter();
+    });
+
+    function applyFilter() {
+      let visible = 0;
+      document.querySelectorAll("#planBody tr").forEach(tr => {
+        const isRev = tr.dataset.rev === "1";
+        const isDone = tr.classList.contains("day-done");
+        let show = true;
+        if (currentFilter === "syllabus") show = !isRev;
+        else if (currentFilter === "revision") show = isRev;
+        else if (currentFilter === "pending") show = !isDone;
+        else if (currentFilter === "done") show = isDone;
+        tr.classList.toggle("hidden-by-filter", !show);
+        if (show) visible++;
+      });
+      document.getElementById("emptyMsg").style.display = visible === 0 ? "block" : "none";
+    }
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      applyFilter();
+    });
+
+    function resetPlanChecks() {
+      if (!confirm("क्या आप 19-दिन की चेकलिस्ट के टिक हटाना चाहते हैं? (कमाए हुए कॉइन सेफ रखने के लिए No करें)")) return;
+      state.checks = {};
+      state.dayBonusAwarded = {};
+      state.megaBonusAwarded = false;
+      saveState();
+      renderPlan();
+      showToast("चेकलिस्ट टिक रीसेट हो गए");
+    }
+
+    /* Maths Chapter Editor */
+    function toggleChapterEditor() {
+      const p = document.getElementById("chapterEditor");
+      const open = !p.classList.contains("open");
+      p.classList.toggle("open", open);
+      if (open) {
+        ["ch1", "ch2", "ch3", "ch4"].forEach((k, i) => {
+          document.getElementById(`ch${i + 1}Input`).value = state.chapters[k] === DEFAULT_CHAPTERS[k] ? "" : state.chapters[k];
+        });
+      }
+    }
+
+    function saveChapterNames() {
+      ["ch1", "ch2", "ch3", "ch4"].forEach((k, i) => {
+        state.chapters[k] = document.getElementById(`ch${i + 1}Input`).value.trim() || DEFAULT_CHAPTERS[k];
+      });
+      saveState();
+      renderPlan();
+      document.getElementById("chapterEditor").classList.remove("open");
+      showToast("📐 Maths चैप्टर के नाम सेव हो गए!");
+    }
+
+    function resetChapterNames() {
+      state.chapters = { ...DEFAULT_CHAPTERS };
+      saveState();
+      ["ch1Input", "ch2Input", "ch3Input", "ch4Input"].forEach(id => document.getElementById(id).value = "");
+      renderPlan();
+    }
+
+    /* ========= REMINDERS ENGINE ========= */
+    function formatTime12(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      const ap = h >= 12 ? "PM" : "AM";
+      const h12 = h % 12 || 12;
+      return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ap}`;
+    }
+
+    function renderReminders() {
+      document.getElementById("ringtoneMode").value = state.ringtoneMode || "wav";
+      document.getElementById("wakeupMode").value = state.wakeupMode || "wakeup5am";
+      document.getElementById("wakeupChallengeToggle").checked = state.wakeupChallenge !== false;
+      document.getElementById("announceAnkitToggle").checked = state.announceAnkit !== false;
+      updateCustomBhajanUI();
+      const pct = Math.round((state.volume || 0.9) * 100);
+      document.getElementById("ringtoneVol").value = pct;
+      document.getElementById("volLabel").textContent = `${pct}%`;
+      updateNotifStatus();
+
+      const sorted = [...state.reminders].sort((a, b) => a.time.localeCompare(b.time));
+      document.getElementById("remList").innerHTML = sorted.map(r => {
+        const is5am = r.id === "r0" || r.ringtone === "wakeup5am" || r.time === "05:00";
+        const subText = is5am
+          ? "🌅 5 AM वेक-अप अलार्म (अंकित + योग/भजन)"
+          : (r.custom ? "कस्टम रिमाइंडर" : "डेली टाइम टेबल अलार्म");
+        return `
+        <div class="rem-item ${r.enabled ? "" : "off"}" style="${is5am ? "border-color:rgba(251,146,60,0.65);background:linear-gradient(90deg,rgba(249,115,22,0.16),rgba(250,204,21,0.1));" : ""}">
+          <div class="rem-left">
+            <span class="rem-time" style="${is5am ? "color:#facc15;" : ""}">${escapeHtml(formatTime12(r.time))}</span>
+            <div>
+              <div class="rem-title">${escapeHtml(r.label)}</div>
+              <div class="muted" style="font-size:0.74rem;">${subText}</div>
+            </div>
+          </div>
+          <div class="rem-right">
+            <label class="switch" title="चालू / बंद">
+              <input type="checkbox" ${r.enabled ? "checked" : ""} onchange="toggleReminder('${r.id}', this.checked)">
+              <span class="slider"></span>
+            </label>
+            ${r.custom ? `<button class="btn-danger" style="padding:5px 9px;" onclick="deleteReminder('${r.id}')">🗑</button>` : ""}
+          </div>
+        </div>
+      `;
+      }).join("");
+      updateNextReminder();
+    }
+
+    function toggleReminder(id, enabled) {
+      const r = state.reminders.find(x => x.id === id);
+      if (!r) return;
+      r.enabled = enabled;
+      saveState();
+      renderReminders();
+    }
+
+    function addCustomReminder(e) {
+      e.preventDefault();
+      const time = document.getElementById("newRemTime").value;
+      const label = document.getElementById("newRemLabel").value.trim();
+      if (!time || !label) return;
+      state.reminders.push({ id: "c_" + Date.now(), time, label, enabled: true, custom: true });
+      document.getElementById("newRemLabel").value = "";
+      saveState();
+      renderReminders();
+      showToast(`⏰ ${formatTime12(time)} का रिमाइंडर जुड़ गया!`);
+    }
+
+    function deleteReminder(id) {
+      state.reminders = state.reminders.filter(r => r.id !== id);
+      saveState();
+      renderReminders();
+    }
+
+    function resetReminders() {
+      state.reminders = DEFAULT_REMINDERS.map(r => ({ ...r }));
+      saveState();
+      renderReminders();
+      showToast("डिफ़ॉल्ट रिमाइंडर वापस आ गए");
+    }
+
+    function updateNextReminder() {
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      const active = state.reminders.filter(r => r.enabled).map(r => {
+        const [h, m] = r.time.split(":").map(Number);
+        let diff = (h * 60 + m) - curMin;
+        if (diff <= 0) diff += 1440;
+        return { ...r, diff };
+      }).sort((a, b) => a.diff - b.diff);
+
+      const el = document.getElementById("nextRemText");
+      if (!active.length) { el.textContent = "सब बंद"; return; }
+      const n = active[0];
+      const hrs = Math.floor(n.diff / 60);
+      const mins = n.diff % 60;
+      const inStr = hrs > 0 ? `${hrs}घं ${mins}मि में` : `${mins}मि में`;
+      el.textContent = `${formatTime12(n.time)} (${inStr})`;
+    }
+
+    let snoozeTimer = null;
+    let currentAlarmIsMorning = false;
+    let challengeExpected = 0;
+
+    function triggerAlarm(label, timeText, isMorning = false) {
+      isAlarmRinging = true;
+      currentAlarmIsMorning = !!isMorning;
+      const modal = document.getElementById("alarmModalBox");
+      const tag = document.getElementById("alarmTag");
+      const bell = document.getElementById("alarmBell");
+      const chBox = document.getElementById("alarmChallengeBox");
+      const startBtn = document.getElementById("alarmStartBtn");
+      const stopBtn = document.getElementById("alarmStopBtn");
+      document.getElementById("challengeErr").textContent = "";
+      document.getElementById("challengeAnswer").value = "";
+
+      document.getElementById("alarmTitle").textContent = label;
+      if (isMorning) {
+        modal.classList.add("morning");
+        tag.classList.add("morning-tag");
+        tag.textContent = "🌅 GOOD MORNING ANKIT • 5:00 AM";
+        bell.textContent = "🕉️";
+        document.getElementById("alarmSub").textContent = `${timeText} • योग, भजन व मिशन Class 12 शुरू!`;
+        playWakeupRingtone(true);
+      } else {
+        modal.classList.remove("morning");
+        tag.classList.remove("morning-tag");
+        tag.textContent = "HACKER STUDY WITH ANKIT";
+        bell.textContent = "🔔";
+        document.getElementById("alarmSub").textContent = `${timeText} • Hacker Study With Ankit रिंगटोन`;
+        playSelectedRingtone(true);
+      }
+
+      if (isMorning && state.wakeupChallenge !== false) {
+        const a = 12 + Math.floor(Math.random() * 19);
+        const b = 11 + Math.floor(Math.random() * 18);
+        challengeExpected = a + b;
+        document.getElementById("challengeQuestion").textContent = `${a} + ${b} = ?`;
+        chBox.classList.add("open");
+        startBtn.style.display = "none";
+        stopBtn.style.display = "none";
+      } else {
+        chBox.classList.remove("open");
+        startBtn.style.display = "inline-flex";
+        stopBtn.style.display = "inline-flex";
+      }
+
+      document.getElementById("alarmOverlay").classList.add("open");
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(isMorning ? "🌅 उठो अंकित! 5:00 AM!" : "स्टडी विद हैकर — रिमाइंडर!", {
+            body: `${timeText} — ${label}`,
+            icon: "./icon.svg"
+          });
+        } catch {}
+      }
+    }
+
+    function submitWakeupChallenge() {
+      const val = Number(document.getElementById("challengeAnswer").value);
+      if (val !== challengeExpected) {
+        document.getElementById("challengeErr").textContent = "गलत जवाब अंकित! आँखें खोलकर फिर कोशिश करो 😄";
+        return;
+      }
+      stopAllAudio();
+      document.getElementById("alarmOverlay").classList.remove("open");
+      playFanfareSound();
+      launchConfetti(65);
+      adjustCoins(15, "🌅 5:00 AM Early Bird जागरण बोनस!", document.getElementById("coinWalletBtn"));
+      showToast("🙏 सुप्रभात अंकित! +15 Early Bird कॉइन मिले!");
+    }
+
+    function dismissAlarm(startBonus) {
+      stopAllAudio();
+      document.getElementById("alarmOverlay").classList.remove("open");
+      if (startBonus) {
+        playCoinSound();
+        adjustCoins(5, "समय पर अलार्म स्वीकार किया", document.getElementById("coinWalletBtn"));
+        showToast("🔥 शानदार! +5 कॉइन मिले — अब पढ़ाई शुरू!");
+      }
+    }
+
+    function snoozeAlarm() {
+      const label = document.getElementById("alarmTitle").textContent;
+      const wasMorning = currentAlarmIsMorning;
+      stopAllAudio();
+      document.getElementById("alarmOverlay").classList.remove("open");
+      clearTimeout(snoozeTimer);
+      snoozeTimer = setTimeout(() => triggerAlarm(label, "स्नूज़ पूरा हुआ", wasMorning), 5 * 60 * 1000);
+      showToast("😴 5 मिनट बाद फिर से अलार्म बजेगा");
+    }
+
+    function testAlarmSoon() {
+      unlockAudio(false);
+      showToast("⏱ 5 सेकंड में टेस्ट अलार्म बजेगा...");
+      setTimeout(() => triggerAlarm("टेस्ट अलार्म — Hacker Study With Ankit!", "अभी (TEST)", false), 5000);
+    }
+
+    function testWakeupAlarmSoon() {
+      unlockAudio(false);
+      showToast("🌅 5 सेकंड में 5:00 AM अलार्म टेस्ट बजेगा...");
+      setTimeout(() => triggerAlarm("उठो अंकित! 5:00 AM योग व भजन का समय!", "05:00 AM (TEST)", true), 5000);
+    }
+
+    function tickClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("en-IN", { hour12: true });
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const stamp = `${getLocalDateStr()}_${hhmm}`;
+
+      if (now.getSeconds() <= 2 && !isAlarmRinging) {
+        for (const r of state.reminders) {
+          if (r.enabled && r.time === hhmm && state.lastFiredMap[r.id] !== stamp) {
+            state.lastFiredMap[r.id] = stamp;
+            saveState();
+            const is5 = r.id === "r0" || r.ringtone === "wakeup5am" || r.time === "05:00";
+            triggerAlarm(r.label, formatTime12(r.time), is5);
+            break;
+          }
+        }
+      }
+      if (now.getSeconds() === 0) updateNextReminder();
+    }
+
+    /* ========= FOCUS TIMER ========= */
+    let timerTotalSec = 25 * 60;
+    let timerRemainSec = 25 * 60;
+    let timerInterval = null;
+
+    function formatMMSS(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function setTimerPreset(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerTotalSec = mins * 60;
+      timerRemainSec = timerTotalSec;
+      document.getElementById("timerDisplay").textContent = formatMMSS(timerRemainSec);
+      document.getElementById("timerStartBtn").textContent = "▶ शुरू करें";
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timerStartBtn").textContent = "▶ जारी रखें";
+        return;
+      }
+      unlockAudio(false);
+      document.getElementById("timerStartBtn").textContent = "⏸ रोकें";
+      timerInterval = setInterval(() => {
+        timerRemainSec--;
+        document.getElementById("timerDisplay").textContent = formatMMSS(Math.max(0, timerRemainSec));
+        if (timerRemainSec <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById("timerStartBtn").textContent = "▶ फिर शुरू";
+          if (timerTotalSec >= 15 * 60) {
+            adjustCoins(20, `फोकस सेशन (${Math.round(timerTotalSec / 60)}m) पूरा`, document.getElementById("timerDisplay"));
+            launchConfetti(42);
+          }
+          triggerAlarm(`फोकस सेशन (${Math.round(timerTotalSec / 60)} मिनट) पूरा!`, "TIMER DONE");
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      setTimerPreset(Math.round(timerTotalSec / 60));
+    }
+
+    /* ========= REWARDS & STORE ========= */
+    function renderRewardsPage() {
+      renderWalletAndTop();
+      document.getElementById("storeGrid").innerHTML = STORE_ITEMS.map(item => {
+        if (item.type === "skin") {
+          const owned = state.unlockedSkins.includes(item.id);
+          const active = state.activeSkin === item.skin;
+          return `
+            <div class="store-item">
+              <div>
+                <div class="item-icon">${item.icon}</div>
+                <div class="item-title">${item.title}</div>
+                <div class="muted">${item.desc}</div>
+              </div>
+              ${owned
+                ? `<button class="${active ? "btn-neon" : ""}" onclick="equipSkin('${item.skin}')">${active ? "✅ लगी हुई है" : "लगाएँ"}</button>`
+                : `<button class="btn-gold" onclick="buyItem('${item.id}')">🪙 ${item.cost} में खरीदें</button>`}
+            </div>
+          `;
+        }
+        const qty = state.couponsOwned[item.id] || 0;
+        return `
+          <div class="store-item">
+            <div>
+              <div class="item-icon">${item.icon}</div>
+              <div class="item-title">${item.title} ${qty ? `<span class="badge">${qty} पास</span>` : ""}</div>
+              <div class="muted">${item.desc}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-gold" style="flex:1;" onclick="buyItem('${item.id}')">🪙 ${item.cost} खरीदें</button>
+              ${qty > 0 ? `<button onclick="useCoupon('${item.id}')">इस्तेमाल</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const metrics = getMetrics();
+      let unlockedCount = 0;
+      document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
+        const ok = b.test(state, metrics);
+        if (ok) unlockedCount++;
+        return `
+          <div class="badge-card ${ok ? "unlocked" : "locked"}">
+            <div class="item-icon">${b.icon}</div>
+            <div>
+              <div class="item-title">${b.title} ${ok ? "✅" : "🔒"}</div>
+              <div class="muted">${b.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("badgeCountText").textContent = `${unlockedCount} / ${BADGES.length} अनलॉक`;
+
+      document.getElementById("historyList").innerHTML = state.history.length
+        ? state.history.map(h => `
+            <div class="hist-row">
+              <span>${escapeHtml(h.text)} <span class="muted">(${escapeHtml(h.time)})</span></span>
+              <span class="hist-amt ${h.amt >= 0 ? "pos" : "neg"}">${h.amt >= 0 ? "+" : ""}${h.amt} 🪙</span>
+            </div>
+          `).join("")
+        : `<div class="muted" style="text-align:center;padding:12px;">पहला टास्क टिक करें और कॉइन जीतें! 🚀</div>`;
+    }
+
+    function buyItem(id) {
+      const item = STORE_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (state.coins < item.cost) {
+        showToast(`⚠️ ${item.cost - state.coins} कॉइन और चाहिए!`);
+        return;
+      }
+      state.coins -= item.cost;
+      state.spentCoins += item.cost;
+      if (item.type === "skin") {
+        if (!state.unlockedSkins.includes(id)) state.unlockedSkins.push(id);
+        state.activeSkin = item.skin;
+        applyTheme();
+      } else {
+        state.couponsOwned[id] = (state.couponsOwned[id] || 0) + 1;
+      }
+      addCoinHistory(`खरीदा: ${item.title}`, -item.cost);
+      playFanfareSound();
+      launchConfetti(40);
+      saveState();
+      renderRewardsPage();
+      showToast(`🎉 ${item.title} अनलॉक हो गया!`);
+    }
+
+    function equipSkin(skin) {
+      state.activeSkin = skin;
+      applyTheme();
+      saveState();
+      renderRewardsPage();
+      showToast("🎨 थीम बदल गई!");
+    }
+
+    function useCoupon(id) {
+      const item = STORE_ITEMS.find(x => x.id === id);
+      if (!item || !(state.couponsOwned[id] > 0)) return;
+      state.couponsOwned[id]--;
+      saveState();
+      renderRewardsPage();
+      showToast(`🎊 मज़े करो! "${item.title}" इस्तेमाल हो गया`);
+    }
+
+    /* ========= CONFETTI ========= */
+    const canvas = document.getElementById("confettiCanvas");
+    const cctx = canvas.getContext("2d");
+    let particles = [];
+    let rafId = null;
+
+    function launchConfetti(count) {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#00f5a0", "#00d9f5", "#a855f7", "#facc15", "#f97316", "#f43f5e"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.28,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 10 - 4,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.26,
+          life: 65 + Math.random() * 35
+        });
+      }
+      if (!rafId) stepConfetti();
+    }
+
+    function stepConfetti() {
+      cctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vr; p.life--;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.globalAlpha = Math.max(0, Math.min(1, p.life / 35));
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        cctx.restore();
+      });
+      if (particles.length > 0) rafId = requestAnimationFrame(stepConfetti);
+      else { cctx.clearRect(0, 0, canvas.width, canvas.height); rafId = null; }
+    }
+
+    /* ========= INIT ========= */
+    applyTheme();
+    renderDaily();
+    renderPlan();
+    renderReminders();
+    renderRewardsPage();
+    initCustomBhajan();
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
